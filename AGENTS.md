@@ -22,7 +22,7 @@
 ## Architecture
 
 - `src/index.ts` `IstanbulAPI`: constructs a private `IstanbulClient` and exposes 6 readonly endpoint namespaces (`ckan`, `ispark`, `metro`, `iett`, `havaKalitesi`, `trafik`).
-- `src/client.ts` `IstanbulClient`: `get`, `postSOAP`, `getCKAN`, `getCKANDump`, `getCSV`, `fetchRaw`. Defaults: `baseUrl = https://api.ibb.gov.tr/`, `ckanBaseUrl = https://data.ibb.gov.tr/api/3/action/`, `ckanDumpBaseUrl = https://data.ibb.gov.tr/datastore/dump/`.
+- `src/client.ts` `IstanbulClient`: `get`, `post`, `postSOAP`, `getCKAN`, `getCKANDump`, `getCSV`, `fetchRaw`. Defaults: `baseUrl = https://api.ibb.gov.tr/`, `ckanBaseUrl = https://data.ibb.gov.tr/api/3/action/`, `ckanDumpBaseUrl = https://data.ibb.gov.tr/datastore/dump/`.
 - `src/common/`: `cache/memoryCache`, `errors/index`, `monitoring/healthCheck`, `retry/retryMiddleware`, `testing/mockClient`, `transport/{jsonp,soap}`, `utils/{csv,geojson,pagination,streaming,validation}`.
 - Adding a new endpoint module:
   1. Create `src/endpoints/<name>.ts` exporting `export function <name>(client: IstanbulClient) { return { ... }; }` and its interfaces.

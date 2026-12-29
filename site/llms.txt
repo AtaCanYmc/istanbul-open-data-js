@@ -1,4 +1,4 @@
-# istanbul-open-data-js (v0.1.0)
+# istanbul-open-data-js (v0.2.0)
 
 > TypeScript/JavaScript client, CLI, and MCP server for Istanbul Metropolitan Municipality (IBB) Open Data APIs.
 
