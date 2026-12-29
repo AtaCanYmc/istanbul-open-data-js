@@ -2,6 +2,13 @@
 
 Bu proje [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini ve [Semantic Versioning](https://semver.org/) sürümlemesini izler.
 
+## [0.3.0](https://github.com/AtaCanYmc/istanbul-open-data-js/compare/v0.2.0...v0.3.0) (2026-12-29)
+
+
+### Features
+
+* expand IBB endpoints, fix edge-case bugs, and raise coverage to 97% ([#2](https://github.com/AtaCanYmc/istanbul-open-data-js/issues/2)) ([61feae1](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/61feae126011c7637d7d84e8dd359e5e84d45d67))
+
 ## [0.2.0](https://github.com/AtaCanYmc/istanbul-open-data-js/compare/v0.1.0...v0.2.0) (2026-12-29)
 
 
