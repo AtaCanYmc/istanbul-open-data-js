@@ -166,7 +166,7 @@ function renderLayout({ title, description, activePage, canonicalPath, content }
       <a href="index.html" class="brand-link">
         <img src="assets/logo.svg" alt="istanbul-open-data-js logo" width="32" height="32">
         <span>istanbul-open-data-js</span>
-        <span class="version-pill">v${packageVersion}</span>
+        <span class="version-pill">v${packageVersion}</span><!-- x-release-please-version -->
       </a>
       <nav class="nav-menu" aria-label="Ana Gezinti">
         <a href="index.html#playground" class="nav-link ${activePage === "home" ? "active" : ""}">Canlı Demo</a>
