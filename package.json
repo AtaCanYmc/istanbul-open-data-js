@@ -80,6 +80,8 @@
     "test:all": "LIVE_API_TESTS=1 vitest run",
     "site:build": "node scripts/build-site.js",
     "site:serve": "python3 -m http.server 8080 --directory site",
+    "docs:build": "mkdocs build --strict -d site/docs",
+    "docs:serve": "mkdocs serve",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

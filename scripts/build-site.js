@@ -170,6 +170,7 @@ function renderLayout({ title, description, activePage, canonicalPath, content }
       </a>
       <nav class="nav-menu" aria-label="Ana Gezinti">
         <a href="index.html#playground" class="nav-link ${activePage === "home" ? "active" : ""}">Canlı Demo</a>
+        <a href="docs/" class="nav-link">MkDocs</a>
         <a href="ENDPOINTS.html" class="nav-link ${activePage === "endpoints" ? "active" : ""}">Uç Noktalar</a>
         <a href="EXAMPLES.html" class="nav-link ${activePage === "examples" ? "active" : ""}">Örnekler</a>
         <a href="CLI.html" class="nav-link ${activePage === "cli" ? "active" : ""}">CLI</a>
@@ -191,6 +192,7 @@ function renderLayout({ title, description, activePage, canonicalPath, content }
         <p class="footer-note">İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</p>
       </div>
       <div class="footer-links">
+        <a href="docs/">MkDocs</a>
         <a href="ENDPOINTS.html">Uç Noktalar</a>
         <a href="CLI.html">CLI</a>
         <a href="MCP.html">MCP</a>
@@ -217,6 +219,7 @@ function buildIndexHtml() {
         </p>
         <div class="hero-actions">
           <a href="#playground" class="btn-primary">Canlı CKAN Demosu</a>
+          <a href="docs/" class="btn-secondary">MkDocs Dokümantasyon</a>
           <a href="ENDPOINTS.html" class="btn-secondary">Uç Nokta Referansı</a>
         </div>
         <div class="install-box">
@@ -574,6 +577,7 @@ function main() {
 
 ## Documentation
 - Home: ${siteUrl}/
+- MkDocs Portal: ${siteUrl}/docs/
 - Endpoints: ${siteUrl}/ENDPOINTS.html
 - CLI: ${siteUrl}/CLI.html
 - MCP: ${siteUrl}/MCP.html
@@ -585,7 +589,7 @@ function main() {
     const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`;
     fs.writeFileSync(path.join(siteDir, "robots.txt"), robotsTxt, "utf8");
 
-    const urls = ["", "ENDPOINTS.html", "EXAMPLES.html", "CLI.html", "MCP.html"];
+    const urls = ["", "docs/", "ENDPOINTS.html", "EXAMPLES.html", "CLI.html", "MCP.html"];
     const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

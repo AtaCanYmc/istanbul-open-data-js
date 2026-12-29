@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="istanbul-open-data-js logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f294a" />
+      <stop offset="100%" stop-color="#071529" />
+    </linearGradient>
+    <linearGradient id="bosphorus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="144" height="144" rx="32" fill="url(#bg)" stroke="#1e3a5f" stroke-width="3" />
+  <!-- Bosphorus Bridge Pylons -->
+  <rect x="46" y="42" width="8" height="62" rx="3" fill="#e2e8f0" />
+  <rect x="106" y="42" width="8" height="62" rx="3" fill="#e2e8f0" />
+  <!-- Suspension Cables -->
+  <path d="M 24 88 Q 38 66 50 48 Q 80 86 110 48 Q 122 66 136 88" fill="none" stroke="url(#crimson)" stroke-width="4" stroke-linecap="round" />
+  <!-- Bridge Deck -->
+  <line x1="22" y1="88" x2="138" y2="88" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Bosphorus Waves -->
+  <path d="M 24 108 Q 42 100 60 108 T 96 108 T 136 108" fill="none" stroke="url(#bosphorus)" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 32 122 Q 52 114 72 122 T 112 122 T 128 122" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.7" stroke-linecap="round" />
+  <!-- Open Data Nodes -->
+  <circle cx="50" cy="48" r="5" fill="#fb7185" />
+  <circle cx="110" cy="48" r="5" fill="#fb7185" />
+  <circle cx="80" cy="69" r="5.5" fill="#38bdf8" stroke="#071529" stroke-width="2" />
+</svg>
