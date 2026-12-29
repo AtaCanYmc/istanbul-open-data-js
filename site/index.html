@@ -2,162 +2,227 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <title>istanbul-open-data-js: İBB açık verisi için TypeScript istemcisi, CLI ve MCP sunucusu</title>
+  <meta name="description" content="İSPARK, Metro İstanbul, İETT, trafik, hava kalitesi ve İBB Açık Veri Portalı için tipli TypeScript istemcisi, terminal aracı ve MCP sunucusu. API anahtarı gerekmez.">
+  <link rel="canonical" href="https://atacanymc.com.tr/istanbul-open-data-js/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="istanbul-open-data-js">
+  <meta property="og:description" content="İstanbul'un açık verisi için tipli TypeScript istemcisi, CLI ve MCP sunucusu.">
+  <meta property="og:url" content="https://atacanymc.com.tr/istanbul-open-data-js/">
+  <meta property="og:image" content="https://atacanymc.com.tr/istanbul-open-data-js/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Askıları 52 API metodunu temsil eden Boğaz köprüsü çizimi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <script>
     try {
-      const stored = localStorage.getItem("color-scheme");
-      if (stored) {
-        document.querySelector('meta[name="color-scheme"]').content = stored;
-        document.documentElement.setAttribute("data-theme", stored);
-        document.documentElement.style.colorScheme = stored;
-      }
-    } catch (e) {}
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") document.documentElement.style.colorScheme = saved;
+    } catch {}
   </script>
-  <title>Ana Sayfa — istanbul-open-data-js</title>
-  <meta name="description" content="İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript istemcisi, CLI ve MCP sunucusu.">
-  <link rel="canonical" href="https://atacanymc.github.io/istanbul-open-data-js/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ana Sayfa — istanbul-open-data-js">
-  <meta property="og:description" content="İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript istemcisi, CLI ve MCP sunucusu.">
-  <meta property="og:url" content="https://atacanymc.github.io/istanbul-open-data-js/">
-  <meta property="og:image" content="https://atacanymc.github.io/istanbul-open-data-js/assets/logo.svg">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.svg" alt="istanbul-open-data-js logo" width="32" height="32">
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
         <span>istanbul-open-data-js</span>
-        <span class="version-pill">v0.3.0</span><!-- x-release-please-version -->
       </a>
-      <nav class="nav-menu" aria-label="Ana Gezinti">
-        <a href="index.html#playground" class="nav-link active">Canlı Demo</a>
-        <a href="docs/" class="nav-link">MkDocs</a>
-        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
-        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
-        <a href="CLI.html" class="nav-link ">CLI</a>
-        <a href="MCP.html" class="nav-link ">MCP</a>
+      <nav aria-label="Ana gezinti">
+        <a href="docs/">Dokümantasyon</a>
+        <a href="docs/ENDPOINTS/">Uç noktalar</a>
+        <a href="#ara">Veri seti ara</a>
+        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js">GitHub</a>
       </nav>
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Temayı değiştir">Tema</button>
-        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      <button type="button" id="theme" class="ghost" hidden>Koyu tema</button>
     </div>
   </header>
 
-  <main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">İBB Açık Veri · TypeScript ESM · CLI · MCP</div>
-        <h1>İstanbul açık verisi için tek tip istemci, terminal aracı ve MCP sunucusu.</h1>
-        <p class="hero-lead">
-          <code>data.ibb.gov.tr</code> (597+ CKAN veri seti) ve <code>api.ibb.gov.tr</code> canlı servislerini
-          (İSPARK, Metro İstanbul, İETT SOAP, Hava Kalitesi, TKM Trafik) önbellek, yeniden deneme ve şema doğrulama ile kullanın.
-        </p>
-        <div class="hero-actions">
-          <a href="#playground" class="btn-primary">Canlı CKAN Demosu</a>
-          <a href="docs/" class="btn-secondary">MkDocs Dokümantasyon</a>
-          <a href="ENDPOINTS.html" class="btn-secondary">Uç Nokta Referansı</a>
+  <main id="icerik">
+    <section class="hero wrap">
+      <h1>İstanbul'un açık verisi, tek bir TypeScript paketinde.</h1>
+      <div class="hero-side">
+        <p>Otopark doluluğu, metro seferleri, otobüs konumları, trafik, hava kalitesi ve Açık Veri Portalı. Kodunuzdan, terminalden veya yapay zeka asistanınızdan sorgulayın. API anahtarı gerekmez.</p>
+        <div class="install">
+          <code id="install">npm install istanbul-open-data-js</code>
+          <button type="button" data-copy="install">Kopyala</button>
         </div>
-        <div class="install-box">
-          <code id="install-cmd">git clone https://github.com/AtaCanYmc/istanbul-open-data-js.git && cd istanbul-open-data-js && npm install && npm run build</code>
-          <button type="button" class="copy-btn" data-copy-target="install-cmd">Kopyala</button>
+        <p class="fine">Sürüm 0.3.0<!-- x-release-please-version -->, Node.js 22.12 ve üzeri, Apache-2.0</p>
+      </div>
+    </section>
+
+    <section class="bridge-band" aria-labelledby="metotlar">
+      <div class="wrap">
+        <svg id="bridge" viewBox="0 0 1200 250" aria-hidden="true" focusable="false">
+          <g id="hangers"></g>
+          <path class="cable" d="M0 196 Q 150 150 250 24 Q 600 330 950 24 Q 1050 150 1200 196" />
+          <path class="pylon" d="M243 20V236M257 20V236M243 60H257M243 110H257M943 20V236M957 20V236M943 60H957M943 110H957" />
+          <path class="deck" d="M0 200H1200" />
+        </svg>
+
+        <div class="bridge-text">
+          <h2 id="metotlar">Köprünün her askısı bir metot: 6 servis, 52 metot</h2>
+          <div id="services" class="services">
+            <section data-service="ckan">
+              <h3>Açık Veri Portalı <code>api.ckan</code></h3>
+              <p>Veri seti kataloğu ve Datastore tabloları. CKAN v3.</p>
+              <ul>
+                <li>searchPackages</li><li>getPackage</li><li>listPackages</li><li>query</li><li>searchDatastore</li><li>dumpDatastore</li><li>listOrganizations</li><li>listGroups</li><li>listTags</li><li>getResource</li><li>getOrganization</li><li>getGroup</li><li>getTag</li><li>getPortalStatus</li>
+              </ul>
+            </section>
+            <section data-service="metro">
+              <h3>Metro İstanbul <code>api.metro</code></h3>
+              <p>Hatlar, istasyonlar, sefer saatleri, arızalı asansör ve merdivenler. REST.</p>
+              <ul>
+                <li>getHatlar</li><li>getIstasyonlar</li><li>getHatIstasyonlari</li><li>getHatYonleri</li><li>getIstasyonYonleri</li><li>getSeferSaatleri</li><li>getHizmetDurumlari</li><li>getDuyurular</li><li>getHaberler</li><li>getBiletFiyatlari</li><li>getProjeler</li><li>getRayliSistemGruplari</li><li>getHaritalar</li><li>getAdresler</li><li>getEtkinlikler</li><li>getSikcaSorulanSorular</li><li>getArizaliEkipmanlar</li><li>getArizaliEkipmanDetaylari</li><li>getArizaTipleri</li><li>getTeknikNesneTurleri</li>
+              </ul>
+            </section>
+            <section data-service="iett">
+              <h3>İETT <code>api.iett</code></h3>
+              <p>Anlık otobüs konumları, duraklar, planlanan seferler ve duyurular. SOAP 1.1.</p>
+              <ul>
+                <li>getDuraklar</li><li>getHatlar</li><li>getGarajlar</li><li>getFiloAracKonumlari</li><li>getHatOtobusKonumlari</li><li>getBozukSatihlar</li><li>getKazaLokasyonlari</li><li>getPlanlananSeferSaatleri</li><li>getDuyurular</li><li>getAkaryakitTuketimi</li>
+              </ul>
+            </section>
+            <section data-service="ispark">
+              <h3>İSPARK <code>api.ispark</code></h3>
+              <p>Otopark boş kapasiteleri, tarifeler ve İSBİKE istasyonları. REST.</p>
+              <ul>
+                <li>getParklar</li><li>getParkDetay</li><li>getIsbikeIstasyonlari</li>
+              </ul>
+            </section>
+            <section data-service="trafik">
+              <h3>Trafik <code>api.trafik</code></h3>
+              <p>Trafik Kontrol Merkezi yoğunluk indeksi, geçmişi ve sinyalize kavşaklar. REST.</p>
+              <ul>
+                <li>getTrafikIndeksi</li><li>getTrafikIndeksiGecmisi</li><li>getSinyalizeKavsaklar</li>
+              </ul>
+            </section>
+            <section data-service="havaKalitesi">
+              <h3>Hava kalitesi <code>api.havaKalitesi</code></h3>
+              <p>Ölçüm istasyonları ve tarih aralığına göre AQI değerleri. REST.</p>
+              <ul>
+                <li>getIstasyonlar</li><li>getIstasyonVerisi</li>
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="stat-grid">
-          <div class="stat-item"><span class="stat-val">597+</span><span class="stat-label">İBB CKAN Veri Seti</span></div>
-          <div class="stat-item"><span class="stat-val">6</span><span class="stat-label">Servis Ad Alanı</span></div>
-          <div class="stat-item"><span class="stat-val">6</span><span class="stat-label">MCP Aracı</span></div>
-          <div class="stat-item"><span class="stat-val">0</span><span class="stat-label">API Anahtarı Gereksinimi</span></div>
+    </section>
+
+    <section class="wrap ways" aria-labelledby="kullanim">
+      <h2 id="kullanim">Aynı veri, üç giriş kapısı</h2>
+
+      <article class="way">
+        <div>
+          <h3>Kodunuzda</h3>
+          <p>Tüm yanıtlar tiplidir. Önbellek, yeniden deneme ve süre sınırı tek satırla açılır.</p>
+          <a href="docs/EXAMPLES/">Kod örnekleri</a>
         </div>
-        <pre class="mini-code"><code>import { IstanbulAPI, toGeoJSON } from "istanbul-open-data-js";
+        <pre tabindex="0"><code>import { IstanbulAPI, toGeoJSON } from "istanbul-open-data-js";
 
 const api = new IstanbulAPI({ cache: true, retry: true });
-const trafik = await api.trafik.getTrafikIndeksi();
+
 const parklar = await api.ispark.getParklar();
-const geojson = toGeoJSON(parklar);</code></pre>
-      </div>
-    </div>
-  </section>
+const musait = parklar.filter((p) =&gt; p.emptyCapacity &gt; 0);
 
-  <section id="playground" class="section">
-    <div class="container">
-      <h2>Canlı İBB CKAN Arama Demosu</h2>
-      <p class="section-lead">Tarayıcıdan doğrudan <code>data.ibb.gov.tr/api/3/action/package_search</code> ucuna JSONP ile canlı sorgu gönderin.</p>
-      <div class="playground-box">
-        <form id="ckan-form" class="playground-controls">
-          <input type="text" id="ckan-query" value="iski" placeholder="Örn: iski, ispark, iett, metro, wifi..." aria-label="Veri seti arama terimi">
-          <button type="submit" class="btn-primary">Sorgula</button>
-        </form>
-        <div class="preset-chips">
-          <button type="button" class="chip" data-query="iski">İSKİ</button>
-          <button type="button" class="chip" data-query="ispark">İSPARK</button>
-          <button type="button" class="chip" data-query="iett">İETT</button>
-          <button type="button" class="chip" data-query="metro">Metro</button>
-          <button type="button" class="chip" data-query="wifi">İBB WiFi</button>
-          <button type="button" class="chip" data-query="deprem">Deprem</button>
+const harita = toGeoJSON(musait);</code></pre>
+      </article>
+
+      <article class="way">
+        <div>
+          <h3>Terminalde</h3>
+          <p>Tablo, JSON, CSV ve NDJSON çıktısı verir. Betiklerde kullanılabilen çıkış kodları döndürür.</p>
+          <a href="docs/CLI/">CLI kılavuzu</a>
         </div>
-        <div id="ckan-status" class="playground-status">Hazır. Bir terim seçin veya arama yapın.</div>
-        <div id="ckan-results" class="playground-results"></div>
-      </div>
-    </div>
-  </section>
+        <figure>
+          <pre tabindex="0"><code><b>istanbul-cli ispark --district Kadıköy --limit 4</b>
+┌──────┬──────────────────────────────────┬─────────┬─────┬──────────┬──────┐
+│ id   │ ad                               │ ilce    │ bos │ kapasite │ acik │
+├──────┼──────────────────────────────────┼─────────┼─────┼──────────┼──────┤
+│ 1455 │ Bostancı Açık                    │ KADIKÖY │ 323 │ 394      │ Evet │
+│ 1456 │ Bostancı Sahil-Cep Açık Otoparkı │ KADIKÖY │ 153 │ 192      │ Evet │
+│ 1503 │ Cadde Bostan Açık Otoparkı       │ KADIKÖY │ 9   │ 66       │ Evet │
+│ 2030 │ Dalyan Açık Otoparkı             │ KADIKÖY │ 0   │ 92       │ Evet │
+└──────┴──────────────────────────────────┴─────────┴─────┴──────────┴──────┘</code></pre>
+          <figcaption>29 Aralık 2026, 14.38 çıktısı. Satır araları kısaltıldı.</figcaption>
+        </figure>
+      </article>
 
-  <section id="features" class="section section-alt">
-    <div class="container">
-      <h2>Servisler ve Kararlılık Katmanı</h2>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>İBB CKAN v3 + Query Builder</h3>
-          <p>597+ veri seti, 57 kurum ve Datastore tabloları üzerinde akıcı sorgulama, sayfalama ve NDJSON akışı.</p>
-        </article>
-        <article class="feature-card">
-          <h3>İSPARK, Metro, Trafik ve Hava Kalitesi</h3>
-          <p>Anlık otopark boş kapasiteleri, raylı sistem hatları, TKM trafik yoğunluk indeksi ve AQI ölçümleri.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Bağımlılıksız İETT SOAP 1.1</h3>
-          <p>Harici XML kütüphanesi gerektirmeden hat, durak, anlık filo konumu, sefer saatleri ve duyurular.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Kararlılık ve Gözlemlenebilirlik</h3>
-          <p>MemoryCache, Retry-After destekli üstel geri çekilme, AbortSignal, zaman aşımı, şema doğrulama ve <code>checkApiHealth</code>.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Terminal CLI (<code>istanbul-cli</code>)</h3>
-          <p><code>search</code>, <code>inspect</code>, <code>datastore</code>, <code>stats</code>, <code>ispark</code>, <code>trafik</code>, <code>health</code> ve kabuk tamamlama.</p>
-        </article>
-        <article class="feature-card">
-          <h3>MCP Sunucusu (<code>istanbul-mcp</code>)</h3>
-          <p>Claude Desktop, Cursor ve diğer yapay zeka istemcileri için güvenli, boyut sınırlı 6 stdio aracı.</p>
-        </article>
-      </div>
-    </div>
-  </section></main>
+      <article class="way">
+        <div>
+          <h3>Asistanınızda</h3>
+          <p>Claude, Cursor ve diğer MCP istemcileri veri setlerini arar, Datastore'u sorgular ve servis metotlarını çağırır.</p>
+          <a href="docs/MCP/">MCP kurulumu</a>
+        </div>
+        <pre tabindex="0"><code>{
+  "mcpServers": {
+    "istanbul-open-data": {
+      "command": "npx",
+      "args": ["-y", "-p", "istanbul-open-data-js", "istanbul-mcp"]
+    }
+  }
+}</code></pre>
+      </article>
+    </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+    <section id="ara" class="search-band" aria-labelledby="ara-baslik">
+      <div class="wrap">
+        <h2 id="ara-baslik">Açık Veri Portalı'nda arayın</h2>
+        <p>Sorgu tarayıcınızdan doğrudan <code>data.ibb.gov.tr</code> adresine gider. Kütüphanedeki karşılığı <code>api.ckan.searchPackages()</code> metodudur.</p>
+        <form id="search" class="search">
+          <label for="q">Arama terimi</label>
+          <div class="search-row">
+            <input id="q" name="q" type="search" value="otopark" autocomplete="off" required>
+            <button type="submit" class="primary">Ara</button>
+          </div>
+          <div class="presets">
+            <button type="button" data-q="metro">metro</button>
+            <button type="button" data-q="iski">iski</button>
+            <button type="button" data-q="deprem">deprem</button>
+            <button type="button" data-q="wifi">wifi</button>
+          </div>
+        </form>
+        <p id="search-status" role="status">Aramak için bir terim yazın veya hazır terimlerden birini seçin.</p>
+        <ol id="search-results" class="results"></ol>
+        <noscript><p>Arama için JavaScript gerekir. Kataloğa <a href="https://data.ibb.gov.tr/dataset">data.ibb.gov.tr</a> üzerinden ulaşabilirsiniz.</p></noscript>
+      </div>
+    </section>
+
+    <section class="wrap faults" aria-labelledby="aksaklik">
       <div>
-        <strong>istanbul-open-data-js</strong> · Apache-2.0 Lisansı
-        <p class="footer-note">İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</p>
+        <h2 id="aksaklik">Belediye servisi aksadığında</h2>
+        <p>Canlı servisler yavaşlar, sınır koyar veya alan adını değiştirir. İstemci bu durumları ayrı ayrı ele alır.</p>
+        <a href="docs/CONFIGURATION/">Tüm ayarlar</a>
       </div>
-      <div class="footer-links">
-        <a href="docs/">MkDocs</a>
-        <a href="ENDPOINTS.html">Uç Noktalar</a>
-        <a href="CLI.html">CLI</a>
-        <a href="MCP.html">MCP</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
+      <dl>
+        <div><dt>HTTP 429 veya 5xx</dt><dd><code>Retry-After</code> süresine uyarak, yoksa üstel bekleme ile yeniden dener.</dd></div>
+        <div><dt>Yanıt gelmiyor</dt><dd><code>timeoutMs</code> dolunca <code>TimeoutError</code> fırlatır. <code>AbortSignal</code> ile erken iptal edilir.</dd></div>
+        <div><dt>Alanlar değişti</dt><dd>Doğrulayıcı <code>ValidationError</code> üretir ve hatalı yanıtı önbelleğe yazmaz.</dd></div>
+        <div><dt>Hangi servis ayakta?</dt><dd><code>checkApiHealth</code> beş servisi yoklar, gecikme ve eksik alanları raporlar.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan, Apache-2.0 lisanslı bağımsız bir projedir.</p>
+    <nav aria-label="Alt gezinti">
+      <a href="docs/">Dokümantasyon</a>
+      <a href="https://www.npmjs.com/package/istanbul-open-data-js">npm</a>
+      <a href="https://github.com/AtaCanYmc/istanbul-open-data-js/blob/main/CHANGELOG.md">Değişiklikler</a>
+      <a href="https://github.com/AtaCanYmc/istanbul-open-data-js/issues">Sorun bildir</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
   </footer>
   <script src="app.js"></script>
 </body>

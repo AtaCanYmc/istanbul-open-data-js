@@ -4,7 +4,8 @@
 
 | Sürüm | Destek Durumu |
 | :--- | :--- |
-| 0.1.x | Destekleniyor |
+| Yayımlanan son sürüm | Destekleniyor |
+| Önceki sürümler | Son sürüme yükseltin |
 
 ## Yerleşik Güvenlik Kontrolleri
 

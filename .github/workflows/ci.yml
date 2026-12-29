@@ -93,6 +93,24 @@ jobs:
           print("Internal documentation links verified.")
           '
 
+  docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material
+        run: pip install --no-cache-dir -r requirements-docs.txt
+
+      - name: Build documentation
+        run: mkdocs build --strict -d site/docs
+
   publish-dry-run:
     runs-on: ubuntu-latest
     needs: [test, lint]

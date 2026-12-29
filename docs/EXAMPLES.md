@@ -1,78 +1,100 @@
 # Kod Örnekleri
 
-## 1. İSPARK Otoparkları ve GeoJSON Dönüşümü
+Örnekler canlı İBB servislerine bağlanır ve API anahtarı istemez. Her blok tek başına çalışan bir ESM dosyasıdır.
+
+## Boş yeri olan otoparkları GeoJSON'a çevirme
 
 ```ts
 import { IstanbulAPI, toGeoJSON } from "istanbul-open-data-js";
 
 const api = new IstanbulAPI({ cache: true, retry: true });
 const parklar = await api.ispark.getParklar();
-const acikOtoparklar = parklar.filter((p) => p.isOpen === 1 && p.emptyCapacity > 0);
-const geojson = toGeoJSON(acikOtoparklar);
+const musait = parklar.filter((p) => p.isOpen === 1 && p.emptyCapacity > 0);
 
-console.log(`Açık otopark sayısı: ${geojson.features.length}`);
+const geojson = toGeoJSON(musait);
+console.log(`Boş yeri olan otopark: ${geojson.features.length}`);
 ```
 
-## 2. İETT Anlık Filo Konumu ve Duyurular (SOAP)
+`toGeoJSON` çıktısı Leaflet, MapLibre ve QGIS gibi araçlarda doğrudan kullanılabilir. Koordinatı olmayan kayıtları atlar.
+
+## Bir hattın otobüslerini izleme
 
 ```ts
 import { IstanbulAPI } from "istanbul-open-data-js";
 
-const api = new IstanbulAPI({ timeoutMs: 15_000 });
+const api = new IstanbulAPI({ timeoutMs: 15_000, retry: true });
 const otobusler = await api.iett.getHatOtobusKonumlari("500T");
 const duyurular = await api.iett.getDuyurular();
 
-console.log(`500T hattında aktif araç: ${otobusler.length}`);
-console.log(`Güncel duyuru sayısı: ${duyurular.length}`);
+console.log(`500T hattında ${otobusler.length} araç, ağ genelinde ${duyurular.length} duyuru`);
 ```
 
-## 3. CKANQueryBuilder ve Sayfalama
+İETT servisleri SOAP 1.1 kullanır. İstemci zarfı oluşturur ve yanıtı ayrıştırır, ek bir XML kütüphanesi gerekmez.
+
+## Datastore sorgulama
 
 ```ts
-import { IstanbulAPI, IstanbulClient, collectPages, paginateDatastore } from "istanbul-open-data-js";
+import { IstanbulAPI } from "istanbul-open-data-js";
+
+// İSKİ 2023 Yılı Duyuruları
+const kaynak = "4fdf9c2f-2e27-41d8-baf7-f106bc2efeb7";
 
 const api = new IstanbulAPI();
-const sonuc = await api.ckan
-    .query("RESOURCE_UUID")
-    .where("ILCE", "KADIKÖY")
-    .sort("_id", "desc")
-    .page(1, 25)
-    .execute();
+const sonuc = await api.ckan.query(kaynak).search("arıtma").sort("_id", "desc").page(1, 5).execute();
 
-console.log(sonuc.records);
-
-// Tüm sayfaları otomatik toplama
-const client = new IstanbulClient();
-const tumKayitlar = await collectPages(paginateDatastore(client, "RESOURCE_UUID", { pageSize: 100, maxItems: 500 }));
-console.log(`Toplanan kayıt: ${tumKayitlar.length}`);
+console.log(sonuc.total, sonuc.records);
 ```
 
-## 4. Büyük CSV Dosyalarını Akış (Stream) ile Okuma
+Alan eşitliği için `.where("ALAN", "değer")`, sütun seçimi için `.fields(["ALAN"])` kullanın. Kaynak UUID'lerini `istanbul-cli inspect <veri-seti>` ile bulabilirsiniz.
+
+## Tüm sayfaları toplama
 
 ```ts
-import { IstanbulClient, streamCSVRows } from "istanbul-open-data-js";
+import { IstanbulClient, collectPages, paginateDatastore } from "istanbul-open-data-js";
+
+const client = new IstanbulClient({ retry: true });
+const sayfalar = paginateDatastore(client, "4fdf9c2f-2e27-41d8-baf7-f106bc2efeb7", {
+    pageSize: 20,
+    maxItems: 50,
+});
+
+const kayitlar = await collectPages(sayfalar);
+console.log(`Toplanan kayıt: ${kayitlar.length}`);
+```
+
+Kayıtları bellekte biriktirmek istemiyorsanız `paginateDatastore` sonucunu `for await` ile sayfa sayfa işleyin.
+
+## Büyük CSV dosyalarını satır satır okuma
+
+```ts
+import { IstanbulAPI, IstanbulClient, streamCSVRows } from "istanbul-open-data-js";
+
+// Atık Tesisleri veri setinin CSV kaynağı
+const api = new IstanbulAPI();
+const kaynak = await api.ckan.getResource("2f48973e-b8c1-468a-b03d-4c76dfa33926");
 
 const client = new IstanbulClient();
-for await (const row of streamCSVRows(client, "https://data.ibb.gov.tr/dataset/.../resource/.../download/data.csv", {
-    delimiter: ",",
-    maxRows: 100,
-})) {
-    console.log(row);
+for await (const satir of streamCSVRows(client, String(kaynak.url), { delimiter: ",", maxRows: 3 })) {
+    console.log(satir);
 }
 ```
 
-## 5. Sağlık Kontrolü ve Şema Kayması Tespiti
+İBB CSV dosyalarında ayırıcı `;` veya `,` olabilir. Varsayılan `;` değeridir.
+
+## Servis sağlığını ve şema kaymasını izleme
 
 ```ts
 import { IstanbulAPI, checkApiHealth } from "istanbul-open-data-js";
 
 const api = new IstanbulAPI({ timeoutMs: 10_000 });
-const report = await checkApiHealth(api);
+const rapor = await checkApiHealth(api);
 
-console.log(report.overallStatus, report.results);
+for (const servis of rapor.results) {
+    console.log(servis.name, servis.status, `${servis.latencyMs} ms`, servis.missingFields);
+}
 ```
 
-## 6. Deterministik Test İçin `createMockClient`
+## Ağ kullanmadan test yazma
 
 ```ts
 import { IstanbulAPI, createMockClient } from "istanbul-open-data-js";

@@ -1,0 +1,31 @@
+/* Renkler logodan gelir: lacivert zemin, Boğaz mavisi bağlantılar. Tanıtım sayfasıyla aynı değerler (site/styles.css). */
+:root {
+  --md-primary-fg-color: #0b2240;
+  --md-primary-fg-color--light: #14365f;
+  --md-primary-fg-color--dark: #071529;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #c9d8e8;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0369a1;
+  --md-accent-fg-color: #be123c;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 213;
+  --md-default-bg-color: #071529;
+  --md-code-bg-color: #0d2340;
+  --md-typeset-a-color: #7dd3fc;
+  --md-accent-fg-color: #fb7185;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}

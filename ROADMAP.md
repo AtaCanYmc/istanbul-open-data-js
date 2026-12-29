@@ -8,7 +8,7 @@ Bu belge `istanbul-open-data-js` projesinin tamamlanan kilometre taşlarını, a
 | :--- | :--- | :--- |
 | **v0.1.0** | Çekirdek `IstanbulClient`, 6 servis ad alanı, `istanbul-cli`, `istanbul-mcp` | Tamamlandı |
 | **v0.2.0** | GitHub Pages dokümantasyon sitesi (`site/`), `llms.txt`, Release Please otomasyonu | Tamamlandı |
-| **v0.3.0** | 30 yeni canlı İBB ucu, `client.post`, güvenilirlik düzeltmeleri ve %97+ test kapsamı | Devam Ediyor |
+| **v0.3.0** | 30 yeni canlı İBB ucu, `client.post`, güvenilirlik düzeltmeleri ve %97+ test kapsamı | Tamamlandı |
 | **v0.4.0** | CLI alan alt komutları (`metro`, `iett`, `hava-kalitesi`) ve CKAN alan yardımcıları | Planlanan |
 | **v1.0.0** | Kararlı API sözleşmesi, coğrafi sorgu yardımcıları ve üretim gözlemlenebilirliği | Hedef |
 
@@ -25,11 +25,11 @@ Bu belge `istanbul-open-data-js` projesinin tamamlanan kilometre taşlarını, a
 
 ## v0.2.0 (Tamamlandı)
 
-- `docs/` içeriğinden otomatik üretilen statik dokümantasyon sitesi (`scripts/build-site.js` → `site/`) ve GitHub Pages yayını.
+- Statik dokümantasyon sitesi (`site/`) ve GitHub Pages yayını.
 - Ajan ve LLM entegrasyonları için `site/llms.txt` ve yapılandırılmış referans sayfaları.
 - Release Please sürüm otomasyonu ve paket yayın altyapısı.
 
-## v0.3.0 (Devam Ediyor)
+## v0.3.0 (Tamamlandı)
 
 - [x] `IstanbulClient.post()` JSON POST desteği (önbellek, yeniden deneme, zaman aşımı, iptal ve path-traversal korumasıyla).
 - [x] Canlı İBB taraması ile doğrulanan **30 yeni uç nokta**:
@@ -41,10 +41,10 @@ Bu belge `istanbul-open-data-js` projesinin tamamlanan kilometre taşlarını, a
 - [x] Genişletilmiş GeoJSON koordinat çıkarımı (`XCoord`/`YCoord`, `NBOYLAM`/`NENLEM`, `KOORDINAT` WKT ve `null` alanlarda diğer koordinat kaynağına düşme).
 - [x] Güvenlik ve güvenilirlik düzeltmeleri: URL-encoded path traversal koruması, `getCSV`/`postSOAP`/`getCKAN` deterministik önbellek anahtarları, kendi kendini kapatan SOAP `Result` etiketi desteği, `isRetryableError` kelime sınırı eşleşmesi, `maxRows: 0` / `maxItems: 0` sınır korumaları.
 - [x] Kapsamlı birim test paketi (91 birim testi, %97+ satır kapsamı, tüm endpoint modüllerinde %100 kapsam) ve genişletilmiş canlı API entegrasyon testleri.
-- [ ] Tekil İSBİKE istasyon sorgusu (`ispark-bike/GetStationStatus?guid=...`).
 
 ## v0.4.0 (Planlanan)
 
+- Tekil İSBİKE istasyon sorgusu (`ispark-bike/GetStationStatus?guid=...`).
 - **`istanbul-cli` yeni alt komutları:**
   - `metro`: hat listesi, hat hizmet durumları, bilet fiyatları ve istasyon sefer saatleri.
   - `iett`: hat bazlı canlı otobüs konumları, durak arama ve güncel duyurular.

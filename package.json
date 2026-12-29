@@ -47,7 +47,7 @@
     "type": "git",
     "url": "git+https://github.com/AtaCanYmc/istanbul-open-data-js.git"
   },
-  "homepage": "https://github.com/AtaCanYmc/istanbul-open-data-js#readme",
+  "homepage": "https://atacanymc.com.tr/istanbul-open-data-js/",
   "bugs": {
     "url": "https://github.com/AtaCanYmc/istanbul-open-data-js/issues"
   },
@@ -78,7 +78,6 @@
     "test:coverage": "vitest run --coverage --exclude 'tests/integration/**'",
     "test:live": "LIVE_API_TESTS=1 vitest run tests/integration/",
     "test:all": "LIVE_API_TESTS=1 vitest run",
-    "site:build": "node scripts/build-site.js",
     "site:serve": "python3 -m http.server 8080 --directory site",
     "docs:build": "mkdocs build --strict -d site/docs",
     "docs:serve": "mkdocs serve",

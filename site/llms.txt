@@ -1,16 +1,19 @@
-# istanbul-open-data-js (v0.3.0)
+# istanbul-open-data-js
 
-> TypeScript/JavaScript client, CLI, and MCP server for Istanbul Metropolitan Municipality (IBB) Open Data APIs.
+> TypeScript/JavaScript client, CLI, and MCP server for Istanbul Metropolitan Municipality (IBB) open data. 6 service namespaces, 52 methods, no API key. ESM only, Node.js 22.12 or later. Docs are in Turkish; an English README is available.
 
-## Primary Sources
-- Portal (CKAN v3): https://data.ibb.gov.tr/api/3/action/
-- Live Services (REST & SOAP): https://api.ibb.gov.tr/
+Install: `npm install istanbul-open-data-js`
 
 ## Documentation
-- Home: https://atacanymc.github.io/istanbul-open-data-js/
-- MkDocs Portal: https://atacanymc.github.io/istanbul-open-data-js/docs/
-- Endpoints: https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html
-- CLI: https://atacanymc.github.io/istanbul-open-data-js/CLI.html
-- MCP: https://atacanymc.github.io/istanbul-open-data-js/MCP.html
-- Examples: https://atacanymc.github.io/istanbul-open-data-js/EXAMPLES.html
-- Repository: https://github.com/AtaCanYmc/istanbul-open-data-js
+- [Getting started](https://atacanymc.com.tr/istanbul-open-data-js/docs/): install and first request
+- [Endpoint reference](https://atacanymc.com.tr/istanbul-open-data-js/docs/ENDPOINTS/): every method with its upstream URL
+- [Code examples](https://atacanymc.com.tr/istanbul-open-data-js/docs/EXAMPLES/): runnable REST, SOAP, CKAN, and streaming snippets
+- [Configuration](https://atacanymc.com.tr/istanbul-open-data-js/docs/CONFIGURATION/): cache, retry, timeouts, validation, and error classes
+- [CLI](https://atacanymc.com.tr/istanbul-open-data-js/docs/CLI/): istanbul-cli commands and output formats
+- [MCP server](https://atacanymc.com.tr/istanbul-open-data-js/docs/MCP/): client setup, tools, and limits
+- [Troubleshooting](https://atacanymc.com.tr/istanbul-open-data-js/docs/TROUBLESHOOTING/): known issues and fixes
+- [English README](https://github.com/AtaCanYmc/istanbul-open-data-js/blob/main/README.en.md)
+
+## Upstream APIs
+- CKAN v3 portal: https://data.ibb.gov.tr/api/3/action/
+- Live REST and SOAP services: https://api.ibb.gov.tr/

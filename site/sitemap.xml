@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/</loc></url>
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/docs/</loc></url>
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html</loc></url>
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/EXAMPLES.html</loc></url>
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/CLI.html</loc></url>
-  <url><loc>https://atacanymc.github.io/istanbul-open-data-js/MCP.html</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/ENDPOINTS/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/EXAMPLES/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/CONFIGURATION/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/CLI/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/MCP/</loc></url>
+  <url><loc>https://atacanymc.com.tr/istanbul-open-data-js/docs/TROUBLESHOOTING/</loc></url>
 </urlset>

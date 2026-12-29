@@ -8,7 +8,7 @@ on:
       - 'site/**'
       - 'docs/**'
       - 'mkdocs.yml'
-      - 'scripts/build-site.js'
+      - 'requirements-docs.txt'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,21 +28,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install MkDocs Material
-        run: pip install --no-cache-dir "mkdocs<2" mkdocs-material
-
-      - name: Build landing site
-        run: npm run site:build
+        run: pip install --no-cache-dir -r requirements-docs.txt
 
       - name: Build MkDocs documentation
         run: mkdocs build --strict -d site/docs

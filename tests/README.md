@@ -24,6 +24,8 @@ npm run test:all       # Tüm testler (canlı dahil)
 - `tests/monitoring_streaming.test.ts`: `checkApiHealth`, şema kayması tespiti, sayfalama ve CSV/NDJSON akış testleri.
 - `tests/cli.test.ts` ve `tests/cli_comprehensive.test.ts`: `istanbul-cli` tüm komutları, çıktı biçimleri, hata durumları ve çıkış kodları.
 - `tests/mcp.test.ts` ve `tests/mcp_comprehensive.test.ts`: `InMemoryTransport` üzerinden uçtan uca `istanbul-mcp` protokol, boyut sınırı ve güvenlik testleri.
+- `tests/entrypoint.test.ts`: CLI ve MCP betiklerinin npm sembolik bağlantısı üzerinden başlatılması.
+- `tests/docs.test.ts`: `docs/ENDPOINTS.md` ve tanıtım sayfasındaki metot listelerinin `IstanbulAPI` ile eşleşmesi.
 - `tests/integration/live-api.test.ts`: Yalnızca `LIVE_API_TESTS=1` ayarlandığında çalışan gerçek İBB servis testleri.
 
 ## Mock İstemci Kullanımı

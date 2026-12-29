@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://atacanymc.github.io/istanbul-open-data-js/sitemap.xml
+Sitemap: https://atacanymc.com.tr/istanbul-open-data-js/sitemap.xml
