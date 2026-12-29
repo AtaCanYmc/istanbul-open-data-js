@@ -21,6 +21,9 @@ export async function* streamCSVRows<T = Record<string, string | number>>(
     options: StreamCsvOptions = {},
 ): AsyncGenerator<T, void, unknown> {
     const { delimiter = ";", maxRows, requestOptions, parseNumbers, stringColumns } = options;
+    if (maxRows !== undefined && maxRows <= 0) {
+        return;
+    }
     const parseOpts: CsvParseOptions = { parseNumbers, stringColumns };
     const signal = requestOptions?.signal;
 

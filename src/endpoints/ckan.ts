@@ -193,5 +193,53 @@ export function ckan(client: IstanbulClient) {
         listTags(options?: { query?: string }, requestOptions?: RequestOptions<string[]>): Promise<string[]> {
             return client.getCKAN<string[]>("tag_list", options?.query ? { query: options.query } : {}, requestOptions);
         },
+
+        /**
+         * Belirli bir kaynağın (resource) meta verilerini döndürür.
+         */
+        getResource(id: string, requestOptions?: RequestOptions<CKANResource>): Promise<CKANResource> {
+            return client.getCKAN<CKANResource>("resource_show", { id }, requestOptions);
+        },
+
+        /**
+         * Belirli bir yayıncı kurumun (organization) detaylarını döndürür.
+         */
+        getOrganization(
+            idOrName: string,
+            requestOptions?: RequestOptions<CKANOrganization & Record<string, unknown>>,
+        ): Promise<CKANOrganization & Record<string, unknown>> {
+            return client.getCKAN<CKANOrganization & Record<string, unknown>>(
+                "organization_show",
+                { id: idOrName },
+                requestOptions,
+            );
+        },
+
+        /**
+         * Belirli bir veri grubunun (group) detaylarını döndürür.
+         */
+        getGroup(
+            idOrName: string,
+            requestOptions?: RequestOptions<Record<string, unknown>>,
+        ): Promise<Record<string, unknown>> {
+            return client.getCKAN<Record<string, unknown>>("group_show", { id: idOrName }, requestOptions);
+        },
+
+        /**
+         * Belirli bir etiketin (tag) detaylarını döndürür.
+         */
+        getTag(
+            idOrName: string,
+            requestOptions?: RequestOptions<CKANTag & Record<string, unknown>>,
+        ): Promise<CKANTag & Record<string, unknown>> {
+            return client.getCKAN<CKANTag & Record<string, unknown>>("tag_show", { id: idOrName }, requestOptions);
+        },
+
+        /**
+         * CKAN portalının sürüm ve sistem durum bilgilerini döndürür.
+         */
+        getPortalStatus(requestOptions?: RequestOptions<Record<string, unknown>>): Promise<Record<string, unknown>> {
+            return client.getCKAN<Record<string, unknown>>("status_show", {}, requestOptions);
+        },
     };
 }

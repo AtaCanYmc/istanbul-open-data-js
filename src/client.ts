@@ -6,6 +6,7 @@ import {
     IstanbulError,
     NetworkError,
     TimeoutError,
+    ValidationError,
 } from "./common/errors/index.js";
 import { executeWithRetry, parseRetryAfter, RetryConfig } from "./common/retry/retryMiddleware.js";
 import { fetchJsonpSafe } from "./common/transport/jsonp.js";
@@ -30,7 +31,7 @@ export interface IstanbulLogger {
 
 export interface IstanbulRequestContext {
     url: string;
-    operation: "get" | "soap" | "ckan" | "dump" | "csv";
+    operation: "get" | "post" | "soap" | "ckan" | "dump" | "csv";
     cacheKey?: string;
 }
 
@@ -108,7 +109,20 @@ function createHttpApiError(res: Response, message: string, url: string): ApiErr
 
 function assertSafeRelativePath(path: string, label: string): string {
     const normalized = path.replace(/^\/+/, "");
-    if (normalized.includes("..") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(normalized)) {
+    let decoded = normalized;
+    try {
+        decoded = decodeURIComponent(normalized);
+    } catch {
+        throw new Error(`Geçersiz veya güvensiz ${label}: ${path}`);
+    }
+    if (
+        normalized.includes("..") ||
+        decoded.includes("..") ||
+        normalized.includes("\\") ||
+        decoded.includes("\\") ||
+        /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(normalized) ||
+        /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(decoded)
+    ) {
         throw new Error(`Geçersiz veya güvensiz ${label}: ${path}`);
     }
     return normalized;
@@ -349,6 +363,35 @@ export class IstanbulClient {
     }
 
     /**
+     * İBB REST servislerine JSON gövdeli POST isteği gönderir.
+     */
+    async post<T = any>(path: string, body: unknown = {}, options?: RequestOptions<T>): Promise<T> {
+        const normalizedPath = assertSafeRelativePath(path, "istek yolu");
+        const url = `${this.baseUrl}${normalizedPath}`;
+        const serializedBody = JSON.stringify(body ?? {});
+        const cacheKey = `POST:${url}:${serializedBody}`;
+
+        return this.runWithLifecycle({ url, operation: "post", cacheKey }, options, async () => {
+            const res = await this.fetchRaw(
+                url,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: serializedBody,
+                },
+                options,
+            );
+            if (!res.ok) {
+                throw createHttpApiError(res, `API response error: ${res.status}`, url);
+            }
+            const data = await res.json();
+            return this.validateResponse<T>(data, url, options);
+        });
+    }
+
+    /**
      * İETT gibi İBB SOAP/ASMX servislerini çağırır ve JSON string dönen sonucu ayrıştırır.
      */
     async postSOAP<T = any>(
@@ -360,7 +403,16 @@ export class IstanbulClient {
         const normalizedPath = assertSafeRelativePath(servicePath, "SOAP servis yolu");
         const url = `${this.baseUrl}${normalizedPath}`;
         const envelope = buildSoapEnvelope(methodName, params);
-        const cacheKey = `SOAP:${url}:${methodName}:${JSON.stringify(params)}`;
+        const sortedParams = Object.keys(params)
+            .sort()
+            .reduce<Record<string, string | number | boolean>>((acc, key) => {
+                const val = params[key];
+                if (val !== undefined && val !== null) {
+                    acc[key] = val;
+                }
+                return acc;
+            }, {});
+        const cacheKey = `SOAP:${url}:${methodName}:${JSON.stringify(sortedParams)}`;
 
         return this.runWithLifecycle({ url, operation: "soap", cacheKey }, options, async () => {
             const res = await this.fetchRaw(
@@ -391,7 +443,8 @@ export class IstanbulClient {
         const cleanAction = assertSafeRelativePath(action, "CKAN aksiyonu");
         const queryParams = new URLSearchParams();
 
-        for (const [key, value] of Object.entries(params)) {
+        for (const key of Object.keys(params).sort()) {
+            const value = params[key];
             if (value !== undefined && value !== null) {
                 if (typeof value === "object") {
                     queryParams.append(key, JSON.stringify(value));
@@ -483,7 +536,11 @@ export class IstanbulClient {
      * CKAN dump endpoint'inden tüm veriyi JSON formatında çeker.
      */
     async getCKANDump<T = any>(resourceId: string, options?: RequestOptions<T>): Promise<T> {
-        const cleanId = encodeURIComponent(resourceId.trim());
+        const trimmed = resourceId.trim();
+        if (!trimmed) {
+            throw new ValidationError("Geçersiz veya boş resourceId.", ["resourceId: boş olamaz"]);
+        }
+        const cleanId = encodeURIComponent(trimmed);
         const url = `${this.ckanDumpBaseUrl}${cleanId}?format=json`;
         const cacheKey = `DUMP:${url}`;
 
@@ -505,7 +562,8 @@ export class IstanbulClient {
         delimiter = ";",
         options?: CsvRequestOptions<T[]>,
     ): Promise<T[]> {
-        const cacheKey = `CSV:${url}`;
+        const stringColsKey = options?.stringColumns ? [...options.stringColumns].sort().join(",") : "";
+        const cacheKey = `CSV:${url}:${delimiter}:${options?.parseNumbers ?? true}:${stringColsKey}`;
 
         return this.runWithLifecycle({ url, operation: "csv", cacheKey }, options, async () => {
             const res = await this.fetchRaw(url, undefined, options);

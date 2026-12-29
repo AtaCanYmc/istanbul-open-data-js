@@ -65,7 +65,7 @@ export function formatCsv(items: Record<string, unknown>[]): string {
 
 function parseInteger(value: string, option: string, allowZero = false): number {
     if (!/^\d+$/.test(value)) {
-        throw new CliUsageError(`${option} pozitif bir tam sayı olmalıdır.`);
+        throw new CliUsageError(`${option} ${allowZero ? "sıfır veya pozitif" : "pozitif"} bir tam sayı olmalıdır.`);
     }
     const parsed = Number(value);
     if (!Number.isSafeInteger(parsed) || (allowZero ? parsed < 0 : parsed < 1)) {

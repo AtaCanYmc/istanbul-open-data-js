@@ -57,6 +57,10 @@ export function buildSoapEnvelope(
  * İçerik JSON metni ise parse ederek döndürür.
  */
 export function extractSoapJsonResult<T = any>(xml: string, methodName: string, url?: string): T {
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(methodName)) {
+        throw new IstanbulError(`Geçersiz SOAP metot adı: ${methodName}`, { code: "SOAP_ERROR", url });
+    }
+
     const faultMatch = xml.match(/<faultstring[^>]*>([\s\S]*?)<\/faultstring>/i);
     if (faultMatch) {
         throw new IstanbulError(`SOAP Hatası: ${unescapeXml(faultMatch[1].trim())}`, {
@@ -66,6 +70,11 @@ export function extractSoapJsonResult<T = any>(xml: string, methodName: string, 
     }
 
     const resultTag = `${methodName}Result`;
+    const selfClosingRegex = new RegExp(`<(?:[A-Za-z0-9_-]+:)?${resultTag}(?:\\s[^>]*)?/>`);
+    if (selfClosingRegex.test(xml)) {
+        return [] as unknown as T;
+    }
+
     const regex = new RegExp(`<(?:[A-Za-z0-9_-]+:)?${resultTag}[^>]*>([\\s\\S]*?)</(?:[A-Za-z0-9_-]+:)?${resultTag}>`);
     const match = xml.match(regex);
     if (!match) {

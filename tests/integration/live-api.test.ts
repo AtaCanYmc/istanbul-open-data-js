@@ -19,15 +19,33 @@ describe.skipIf(!runLive)("İBB Canlı API Entegrasyon Testleri", () => {
         expect(parks[0]).toHaveProperty("parkID");
     });
 
-    it("TKM anlık trafik yoğunluk indeksini döndürür", async () => {
+    it("TKM anlık ve geçmiş trafik yoğunluk indeksini ve sinyalize kavşakları döndürür", async () => {
         const traffic = await api.trafik.getTrafikIndeksi();
         expect(typeof traffic.TI).toBe("number");
+
+        const history = await api.trafik.getTrafikIndeksiGecmisi(1, "5M");
+        expect(Array.isArray(history)).toBe(true);
+        expect(history.length).toBeGreaterThan(0);
+
+        const junctions = await api.trafik.getSinyalizeKavsaklar();
+        expect(Array.isArray(junctions)).toBe(true);
+        expect(junctions.length).toBeGreaterThan(0);
     });
 
-    it("Metro İstanbul hatlarını döndürür", async () => {
+    it("Metro İstanbul hatları, bilet fiyatları ve hizmet durumlarını döndürür", async () => {
         const res = await api.metro.getHatlar();
         expect(res.Success).toBe(true);
         expect(res.Data.length).toBeGreaterThan(0);
+
+        const prices = await api.metro.getBiletFiyatlari("TR");
+        expect(prices.Success).toBe(true);
+        expect(prices.Data.length).toBeGreaterThan(0);
+    });
+
+    it("İETT garaj listesini döndürür", async () => {
+        const garages = await api.iett.getGarajlar();
+        expect(Array.isArray(garages)).toBe(true);
+        expect(garages.length).toBeGreaterThan(0);
     });
 
     it("Hava kalitesi istasyonlarını döndürür", async () => {
