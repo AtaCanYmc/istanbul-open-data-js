@@ -1,0 +1,92 @@
+{
+  "name": "istanbul-open-data-js",
+  "version": "0.1.0",
+  "description": "Istanbul Open Data API wrapper - İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js",
+      "default": "./dist/cli/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.js",
+      "default": "./dist/mcp/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "istanbul",
+    "ibb",
+    "api",
+    "open-data",
+    "turkey",
+    "municipality",
+    "typescript",
+    "iett",
+    "ispark",
+    "metro-istanbul",
+    "ckan",
+    "mcp"
+  ],
+  "author": "Ata Can Yaymacı <atacanymc@gmail.com>",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "istanbul-mcp": "./dist/mcp/index.js",
+    "istanbul-cli": "./dist/cli/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AtaCanYmc/istanbul-open-data-js.git"
+  },
+  "homepage": "https://github.com/AtaCanYmc/istanbul-open-data-js#readme",
+  "bugs": {
+    "url": "https://github.com/AtaCanYmc/istanbul-open-data-js/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "dotenv": "^16.4.7",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.3",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint 'src/**/*.{ts,js}' 'tests/**/*.{ts,js}'",
+    "lint:fix": "eslint 'src/**/*.{ts,js}' 'tests/**/*.{ts,js}' --fix",
+    "format": "prettier --write 'src/**/*.{ts,js}' 'tests/**/*.{ts,js}'",
+    "test": "vitest run --exclude 'tests/integration/**'",
+    "test:watch": "vitest --exclude 'tests/integration/**'",
+    "test:coverage": "vitest run --coverage --exclude 'tests/integration/**'",
+    "test:live": "LIVE_API_TESTS=1 vitest run tests/integration/",
+    "test:all": "LIVE_API_TESTS=1 vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^15.0.0",
+    "picocolors": "^1.1.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
