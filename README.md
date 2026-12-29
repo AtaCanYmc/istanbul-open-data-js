@@ -242,12 +242,12 @@ for await (const row of streamCSVRows(client, "https://data.ibb.gov.tr/.../data.
 
 | Modül | Ad Alanı | Protokol | Başlıca Metotlar |
 | --- | --- | --- | --- |
-| CKAN Portalı | `api.ckan` | REST JSON (CKAN v3) | `searchPackages`, `getPackage`, `listPackages`, `query`, `searchDatastore`, `dumpDatastore` |
-| İSPARK | `api.ispark` | REST JSON | `getParklar`, `getParkDetay` |
-| Metro İstanbul | `api.metro` | REST JSON | `getHatlar`, `getIstasyonlar` |
-| İETT | `api.iett` | SOAP 1.1 (`_json`) | `getDuraklar`, `getHatlar`, `getFiloAracKonumlari`, `getHatOtobusKonumlari`, `getPlanlananSeferSaatleri`, `getDuyurular` |
+| CKAN Portalı | `api.ckan` | REST JSON (CKAN v3) | `searchPackages`, `getPackage`, `listPackages`, `query`, `searchDatastore`, `dumpDatastore`, `getResource`, `getOrganization`, `getGroup`, `getTag`, `getPortalStatus` |
+| İSPARK | `api.ispark` | REST JSON | `getParklar`, `getParkDetay`, `getIsbikeIstasyonlari` |
+| Metro İstanbul | `api.metro` | REST JSON (GET/POST) | `getHatlar`, `getIstasyonlar`, `getHatIstasyonlari`, `getHatYonleri`, `getIstasyonYonleri`, `getSeferSaatleri`, `getHizmetDurumlari`, `getDuyurular`, `getBiletFiyatlari`, `getArizaliEkipmanlar` (+10 uç) |
+| İETT | `api.iett` | SOAP 1.1 (`_json`) | `getDuraklar`, `getHatlar`, `getGarajlar`, `getFiloAracKonumlari`, `getHatOtobusKonumlari`, `getBozukSatihlar`, `getKazaLokasyonlari`, `getPlanlananSeferSaatleri`, `getDuyurular`, `getAkaryakitTuketimi` |
 | Hava Kalitesi | `api.havaKalitesi` | REST JSON | `getIstasyonlar`, `getIstasyonVerisi` |
-| TKM Trafik | `api.trafik` | REST JSON | `getTrafikIndeksi` |
+| TKM Trafik | `api.trafik` | REST JSON | `getTrafikIndeksi`, `getTrafikIndeksiGecmisi`, `getSinyalizeKavsaklar` |
 
 Tüm metot imzaları için [Uç Nokta Referansı](docs/ENDPOINTS.md) sayfasına bakın.
 
