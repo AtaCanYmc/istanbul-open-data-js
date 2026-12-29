@@ -2,115 +2,11 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const stored = localStorage.getItem("color-scheme");
-      if (stored) {
-        document.querySelector('meta[name="color-scheme"]').content = stored;
-        document.documentElement.setAttribute("data-theme", stored);
-        document.documentElement.style.colorScheme = stored;
-      }
-    } catch (e) {}
-  </script>
-  <title>CLI Kılavuzu — istanbul-open-data-js</title>
-  <meta name="description" content="CLI Kılavuzu — istanbul-open-data-js">
-  <link rel="canonical" href="https://atacanymc.github.io/istanbul-open-data-js/CLI.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="CLI Kılavuzu — istanbul-open-data-js">
-  <meta property="og:description" content="CLI Kılavuzu — istanbul-open-data-js">
-  <meta property="og:url" content="https://atacanymc.github.io/istanbul-open-data-js/CLI.html">
-  <meta property="og:image" content="https://atacanymc.github.io/istanbul-open-data-js/assets/logo.svg">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <title>Bu sayfa taşındı | istanbul-open-data-js</title>
+  <meta http-equiv="refresh" content="0; url=docs/CLI/">
+  <link rel="canonical" href="https://atacanymc.com.tr/istanbul-open-data-js/docs/CLI/">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.svg" alt="istanbul-open-data-js logo" width="32" height="32">
-        <span>istanbul-open-data-js</span>
-        <span class="version-pill">v0.3.0</span><!-- x-release-please-version -->
-      </a>
-      <nav class="nav-menu" aria-label="Ana Gezinti">
-        <a href="index.html#playground" class="nav-link ">Canlı Demo</a>
-        <a href="docs/" class="nav-link">MkDocs</a>
-        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
-        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
-        <a href="CLI.html" class="nav-link active">CLI</a>
-        <a href="MCP.html" class="nav-link ">MCP</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Temayı değiştir">Tema</button>
-        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </header>
-
-  <main><div class="container"><article class="doc-article"><h1 id="cli-rehberi-istanbul-cli">CLI Rehberi (<code>istanbul-cli</code>)</h1>
-<p><code>istanbul-cli</code>, İBB Açık Veri Portalı ve canlı servislerini terminalden sorgulamak için komut satırı arayüzü sağlar.</p>
-<h2 id="çalıştırma">Çalıştırma</h2>
-<pre><code class="language-bash">npm run build
-node dist/cli/index.js --help</code></pre>
-<p>Global kurulum yapıldığında doğrudan <code>istanbul-cli</code> komutu kullanılabilir.</p>
-<h2 id="genel-seçenekler">Genel Seçenekler</h2>
-<div class="table-wrap"><table><thead><tr><th>Seçenek</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>--timeout &lt;ms&gt;</code></td><td>İstek zaman aşımı süresi (milisaniye).</td></tr><tr><td><code>--pretty</code></td><td>JSON çıktısını girintili biçimde yazdırır (varsayılan).</td></tr><tr><td><code>--compact</code></td><td>JSON çıktısını tek satır sıkıştırılmış biçimde yazdırır (<code>--pretty</code> ile birlikte kullanılamaz).</td></tr><tr><td><code>-V, --version</code></td><td>Paket sürümünü yazdırır.</td></tr></tbody></table></div>
-<h2 id="çıktı-biçimleri--f---format">Çıktı Biçimleri (<code>-f, --format</code>)</h2>
-<p>Tüm veri komutları şu biçimleri destekler: <code>table</code> (varsayılan), <code>json</code>, <code>csv</code>, <code>ndjson</code>.</p>
-<h2 id="komutlar">Komutlar</h2>
-<h3 id="search-query"><code>search &lt;query&gt;</code></h3>
-<p>İBB CKAN kataloğunda veri seti arar.</p>
-<pre><code class="language-bash">node dist/cli/index.js search iski --limit 5
-node dist/cli/index.js search metro --offset 5 --format json</code></pre>
-<h3 id="inspect-dataset"><code>inspect &lt;dataset&gt;</code></h3>
-<p>Veri setinin meta verilerini ve kaynak listesini gösterir.</p>
-<pre><code class="language-bash">node dist/cli/index.js inspect iski-duyurulari
-node dist/cli/index.js inspect iski-duyurulari --format csv</code></pre>
-<h3 id="datastore-resourceid"><code>datastore &lt;resource_id&gt;</code></h3>
-<p>Aktif bir CKAN Datastore kaynağındaki kayıtları sorgular.</p>
-<pre><code class="language-bash">node dist/cli/index.js datastore &lt;RESOURCE_UUID&gt; --limit 20 --query Kadıköy
-node dist/cli/index.js datastore &lt;RESOURCE_UUID&gt; --filter ILCE=KADIKÖY --format ndjson</code></pre>
-<h3 id="stats-resourceid"><code>stats &lt;resource_id&gt;</code></h3>
-<p>Datastore kaynağının toplam kayıt sayısını, alan şemasını ve isteğe bağlı alan değer dağılımını özetler.</p>
-<pre><code class="language-bash">node dist/cli/index.js stats &lt;RESOURCE_UUID&gt; --by ILCE --limit 500</code></pre>
-<h3 id="ispark"><code>ispark</code></h3>
-<p>İSPARK otoparklarını ve anlık boş kapasitelerini listeler.</p>
-<pre><code class="language-bash">node dist/cli/index.js ispark --district Kadıköy --limit 10
-node dist/cli/index.js ispark --format csv</code></pre>
-<h3 id="trafik"><code>trafik</code></h3>
-<p>Anlık İstanbul, Anadolu ve Avrupa yakası trafik yoğunluk indeksini gösterir.</p>
-<pre><code class="language-bash">node dist/cli/index.js trafik
-node dist/cli/index.js --compact trafik --format json</code></pre>
-<h3 id="health"><code>health</code></h3>
-<p>Varsayılan İBB problarını çalıştırarak erişilebilirlik, gecikme ve şema kayması raporu üretir.</p>
-<pre><code class="language-bash">node dist/cli/index.js health
-node dist/cli/index.js health --format json</code></pre>
-<h3 id="completion-shell"><code>completion &lt;shell&gt;</code></h3>
-<p><code>bash</code>, <code>zsh</code> veya <code>fish</code> için kabuk tamamlama betiği üretir.</p>
-<pre><code class="language-bash">node dist/cli/index.js completion zsh</code></pre>
-<h2 id="çıkış-kodları">Çıkış Kodları</h2>
-<div class="table-wrap"><table><thead><tr><th>Kod</th><th>Anlam</th></tr></thead><tbody><tr><td><code>0</code></td><td>Başarılı</td></tr><tr><td><code>1</code></td><td>Upstream API veya çalışma zamanı hatası</td></tr><tr><td><code>2</code></td><td>Geçersiz komut satırı argümanı</td></tr></tbody></table></div></article></div></main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>istanbul-open-data-js</strong> · Apache-2.0 Lisansı
-        <p class="footer-note">İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</p>
-      </div>
-      <div class="footer-links">
-        <a href="docs/">MkDocs</a>
-        <a href="ENDPOINTS.html">Uç Noktalar</a>
-        <a href="CLI.html">CLI</a>
-        <a href="MCP.html">MCP</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
-  <script src="app.js"></script>
+  <p>Bu sayfa taşındı: <a href="docs/CLI/">yeni adres</a></p>
 </body>
 </html>

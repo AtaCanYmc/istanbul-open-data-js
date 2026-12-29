@@ -2,9 +2,9 @@
 import { Command, Option } from "commander";
 import Table from "cli-table3";
 import pc from "picocolors";
-import { pathToFileURL } from "node:url";
 import { IstanbulClient, RequestOptions } from "../client.js";
 import { checkApiHealth } from "../common/monitoring/healthCheck.js";
+import { isEntrypoint } from "../common/utils/entrypoint.js";
 import { ckan } from "../endpoints/ckan.js";
 import { ispark } from "../endpoints/ispark.js";
 import { trafik } from "../endpoints/trafik.js";
@@ -588,6 +588,6 @@ export function createProgram(
     return program;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isEntrypoint(import.meta.url)) {
     createProgram().parseAsync(process.argv);
 }

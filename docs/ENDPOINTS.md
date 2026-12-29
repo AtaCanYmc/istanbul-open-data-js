@@ -1,8 +1,8 @@
-# Endpoint Referansı
+# Uç Nokta Referansı
 
 `IstanbulAPI` sınıfı üzerinden erişilebilen tüm servis ad alanları, metotlar ve upstream İBB uçları aşağıda listelenmiştir.
 
-Tüm endpoint metotları isteğe bağlı son argüman olarak `RequestOptions` (`timeoutMs`, `signal`, `validate`, `cache`) kabul eder.
+`IstanbulAPI` 6 ad alanında 52 metot sunar. `query` dışındaki tüm metotlar son argüman olarak [`RequestOptions`](CONFIGURATION.md#istek-seçenekleri) kabul eder.
 
 ## `api.ckan` (`https://data.ibb.gov.tr/api/3/action/`)
 
@@ -56,7 +56,7 @@ Tüm endpoint metotları isteğe bağlı son argüman olarak `RequestOptions` (`
 | `getArizaTipleri(requestOptions?)` | `GET MetroIstanbul/api/MetroMobile/V2/GetFailureTypes` | Arıza tiplerini listeler. |
 | `getTeknikNesneTurleri(requestOptions?)` | `GET MetroIstanbul/api/MetroMobile/V2/GetTechnicalObjectTypes` | Teknik nesne türlerini (asansör, yürüyen merdiven vb.) listeler. |
 
-## `api.iett` (`https://api.ibb.gov.tr/iett/` — SOAP 1.1)
+## `api.iett` (`https://api.ibb.gov.tr/iett/`, SOAP 1.1)
 
 | Metot | ASMX Servisi / SOAP Metodu | Açıklama |
 | :--- | :--- | :--- |

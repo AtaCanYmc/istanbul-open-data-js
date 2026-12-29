@@ -1,42 +1,55 @@
-# istanbul-open-data-js
+# Başlangıç
 
-İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı (`data.ibb.gov.tr`) ve canlı belediye servisleri (`api.ibb.gov.tr`) için geliştirilmiş TypeScript/JavaScript istemci kütüphanesi, terminal CLI aracı (`istanbul-cli`) ve Model Context Protocol sunucusu (`istanbul-mcp`).
-
-> Canlı tarayıcı CKAN arama demosu için [Ana Sayfa / Canlı Demo](https://atacanymc.github.io/istanbul-open-data-js/#playground) sayfasını ziyaret edebilirsiniz.
+`istanbul-open-data-js`, İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı (`data.ibb.gov.tr`) ve canlı belediye servisleri (`api.ibb.gov.tr`) için bir TypeScript istemcisidir. Aynı paket `istanbul-cli` terminal aracını ve `istanbul-mcp` MCP sunucusunu da içerir. API anahtarı gerekmez.
 
 ## Kurulum
 
+Node.js 22.12 veya üzeri gerekir. Paket yalnızca ESM olarak dağıtılır.
+
 ```bash
-git clone https://github.com/AtaCanYmc/istanbul-open-data-js.git
-cd istanbul-open-data-js
-npm install
-npm run build
+npm install istanbul-open-data-js
 ```
 
-## Hızlı Başlangıç
+## İlk istek
+
+`trafik.mjs` adlı bir dosya oluşturun:
 
 ```ts
-import { IstanbulAPI, toGeoJSON } from "istanbul-open-data-js";
+import { IstanbulAPI } from "istanbul-open-data-js";
 
-const api = new IstanbulAPI({
-    cache: true,
-    retry: true,
-    timeoutMs: 10_000,
-});
+const api = new IstanbulAPI({ cache: true, retry: true, timeoutMs: 10_000 });
 
 const trafik = await api.trafik.getTrafikIndeksi();
-const parklar = await api.ispark.getParklar();
-const geojson = toGeoJSON(parklar);
-const katalog = await api.ckan.searchPackages("iski", { rows: 5 });
-
-console.log(trafik.TI, geojson.features.length, katalog.count);
+console.log(`İstanbul %${trafik.TI}, Anadolu %${trafik.TI_An}, Avrupa %${trafik.TI_Av}`);
 ```
 
-## Dokümantasyon Bölümleri
+```bash
+node trafik.mjs
+```
 
-| Bölüm | İçerik |
-| :--- | :--- |
-| [Uç Nokta Referansı](ENDPOINTS.md) | 6 servis ad alanındaki tüm REST, SOAP 1.1 ve CKAN v3 metotları ile yardımcı dışa aktarımlar. |
-| [Kod Örnekleri](EXAMPLES.md) | İSPARK, İETT SOAP, `CKANQueryBuilder`, akış (streaming), sağlık kontrolü ve mock test örnekleri. |
-| [CLI Kılavuzu](CLI.md) | `istanbul-cli` komutları, çıktı biçimleri (`table`, `json`, `csv`, `ndjson`) ve çıkış kodları. |
-| [MCP Sunucusu](MCP.md) | Claude Desktop, Cursor ve diğer MCP istemcileri için yapılandırma, araç şemaları ve güvenlik sınırları. |
+```text
+İstanbul %62, Anadolu %60, Avrupa %63
+```
+
+Çıktı 29 Aralık 2026 saat 14.38'de alınmıştır. Değerler anlık olduğu için sizde farklı görünür.
+
+## Hangi arayüzü kullanmalı?
+
+| İhtiyaç | Arayüz | Sonraki adım |
+| :--- | :--- | :--- |
+| Uygulama veya betik içinde tipli veri | `IstanbulAPI` | [Kod örnekleri](EXAMPLES.md) |
+| Terminalde hızlı sorgu, CSV veya NDJSON dışa aktarımı | `istanbul-cli` | [CLI kılavuzu](CLI.md) |
+| Claude Desktop, Cursor ve diğer MCP istemcilerinden erişim | `istanbul-mcp` | [MCP sunucusu](MCP.md) |
+
+## Servisler
+
+| Ad alanı | Kaynak | Protokol | Metot |
+| :--- | :--- | :--- | ---: |
+| `api.ckan` | Açık Veri Portalı kataloğu ve Datastore | CKAN v3 | 14 |
+| `api.metro` | Metro İstanbul | REST JSON | 20 |
+| `api.iett` | İETT | SOAP 1.1 | 10 |
+| `api.ispark` | İSPARK ve İSBİKE | REST JSON | 3 |
+| `api.trafik` | Trafik Kontrol Merkezi (TKM) | REST JSON | 3 |
+| `api.havaKalitesi` | Hava kalitesi istasyonları | REST JSON | 2 |
+
+Metot imzaları ve upstream adresleri için [uç nokta referansına](ENDPOINTS.md) bakın. Önbellek, yeniden deneme ve hata yönetimi [yapılandırma](CONFIGURATION.md) sayfasındadır.

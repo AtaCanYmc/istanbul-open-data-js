@@ -27,7 +27,18 @@ make check
 1. `src/endpoints/<modul>.ts` dosyasını oluşturun ve `export function <modul>(client: IstanbulClient)` kalıbını kullanın.
 2. Modülü `src/index.ts` içindeki `IstanbulAPI` sınıfına `public readonly` alan olarak bağlayın ve tiplerini dışa aktarın.
 3. Çevrimdışı birim testini `tests/` altına ekleyin (gerçek ağ çağrısı yapmadan `createMockClient` veya mock `fetch` kullanın).
-4. Yeni metotları [docs/ENDPOINTS.md](docs/ENDPOINTS.md) dosyasında belgeleyin.
+4. Yeni metotları [docs/ENDPOINTS.md](docs/ENDPOINTS.md) dosyasına ve `site/index.html` içindeki metot listesine ekleyin. `tests/docs.test.ts` eksikleri yakalar.
+
+## Dokümantasyon ve Site
+
+`docs/` MkDocs ile derlenir. `site/index.html` elle yazılan tanıtım sayfasıdır.
+
+```bash
+pip install -r requirements-docs.txt
+npm run docs:serve   # docs/ için canlı önizleme
+npm run docs:build   # site/docs/ dizinine katı derleme
+npm run site:serve   # tanıtım sayfası ve derlenen dokümanlar, http://localhost:8080
+```
 
 ## Kod Biçimi
 

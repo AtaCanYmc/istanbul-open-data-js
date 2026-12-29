@@ -1,8 +1,10 @@
 site_name: istanbul-open-data-js
-site_description: İstanbul Büyükşehir Belediyesi (İBB) Açık Veri API'leri için TypeScript/JavaScript istemcisi, CLI ve MCP sunucusu.
-site_url: https://atacanymc.github.io/istanbul-open-data-js/docs/
+site_description: İstanbul Büyükşehir Belediyesi (İBB) Açık Veri API'leri için TypeScript istemcisi, CLI ve MCP sunucusu.
+site_url: https://atacanymc.com.tr/istanbul-open-data-js/docs/
 repo_url: https://github.com/AtaCanYmc/istanbul-open-data-js
 repo_name: AtaCanYmc/istanbul-open-data-js
+edit_uri: edit/main/docs/
+copyright: Apache-2.0. İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan bağımsız bir projedir.
 
 docs_dir: docs
 site_dir: site/docs
@@ -13,47 +15,71 @@ theme:
   logo: assets/logo.svg
   favicon: assets/logo.svg
   font:
-    text: Plus Jakarta Sans
-    code: JetBrains Mono
+    text: Overpass
+    code: Overpass Mono
+  icon:
+    repo: fontawesome/brands/github
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: light blue
-      accent: pink
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: material/weather-night
         name: Koyu temaya geç
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: light blue
-      accent: pink
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: material/weather-sunny
         name: Açık temaya geç
   features:
+    - content.action.edit
+    - content.code.copy
+    - navigation.footer
     - navigation.instant
-    - navigation.tabs
     - navigation.sections
     - navigation.top
-    - search.suggest
+    - navigation.tracking
     - search.highlight
-    - content.code.copy
+    - search.suggest
+    - toc.follow
+
+extra:
+  homepage: https://atacanymc.com.tr/istanbul-open-data-js/
+
+extra_css:
+  - assets/extra.css
 
 nav:
-  - Ana Sayfa: index.md
-  - Uç Nokta Referansı: ENDPOINTS.md
-  - Kod Örnekleri: EXAMPLES.md
-  - CLI Kılavuzu: CLI.md
-  - MCP Sunucusu: MCP.md
+  - Kullanım:
+      - Başlangıç: index.md
+      - Kod Örnekleri: EXAMPLES.md
+      - Yapılandırma: CONFIGURATION.md
+      - Sorun Giderme: TROUBLESHOOTING.md
+  - Araçlar:
+      - CLI: CLI.md
+      - MCP Sunucusu: MCP.md
+  - Referans:
+      - Uç Noktalar: ENDPOINTS.md
+
+validation:
+  links:
+    anchors: warn
 
 markdown_extensions:
-  - admonition
   - tables
   - toc:
       permalink: true
+      # GitHub ile aynı Türkçe karakterli başlık bağlantıları
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.superfences
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

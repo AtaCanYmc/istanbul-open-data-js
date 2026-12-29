@@ -2,9 +2,9 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { pathToFileURL } from "node:url";
 import { RequestOptions } from "../client.js";
 import { isAbortError, TimeoutError, ValidationError } from "../common/errors/index.js";
+import { isEntrypoint } from "../common/utils/entrypoint.js";
 import { CKANDatastoreField, CKANPackage, CKANResource } from "../endpoints/ckan.js";
 import { IstanbulAPI } from "../index.js";
 import { PACKAGE_VERSION } from "../version.js";
@@ -509,7 +509,7 @@ async function main() {
     console.error("İstanbul Açık Veri MCP Sunucusu stdio üzerinden başlatıldı.");
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isEntrypoint(import.meta.url)) {
     main().catch((error) => {
         console.error("MCP Sunucusu başlatılırken hata oluştu:", error);
         process.exit(1);
