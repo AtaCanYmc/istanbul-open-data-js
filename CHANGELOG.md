@@ -2,6 +2,19 @@
 
 Bu proje [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini ve [Semantic Versioning](https://semver.org/) sürümlemesini izler.
 
+## [0.2.0](https://github.com/AtaCanYmc/istanbul-open-data-js/compare/v0.1.0...v0.2.0) (2026-12-29)
+
+
+### Features
+
+* initialize istanbul-open-data-js library, cli, mcp, tests, and docs ([c32ca3f](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/c32ca3fff187ef066d07238d95744dce5fc42bd4))
+
+
+### Bug Fixes
+
+* **pkg:** normalize bin paths for npm publish ([d82739e](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/d82739e56ec1fff041859e9857a1f67616df7a0e))
+* **site:** prevent horizontal overflow in hero grid and narrow viewports ([0f8ed50](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/0f8ed502bcc93d03e83554b24f4a76e8896fb851))
+
 ## [0.1.0] - 2026-12-29
 
 ### Eklenenler
