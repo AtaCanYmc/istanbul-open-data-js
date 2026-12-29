@@ -1,4 +1,4 @@
-# istanbul-open-data-js (v0.2.0)
+# istanbul-open-data-js (v0.3.0)
 
 > TypeScript/JavaScript client, CLI, and MCP server for Istanbul Metropolitan Municipality (IBB) Open Data APIs.
 
@@ -8,6 +8,7 @@
 
 ## Documentation
 - Home: https://atacanymc.github.io/istanbul-open-data-js/
+- MkDocs Portal: https://atacanymc.github.io/istanbul-open-data-js/docs/
 - Endpoints: https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html
 - CLI: https://atacanymc.github.io/istanbul-open-data-js/CLI.html
 - MCP: https://atacanymc.github.io/istanbul-open-data-js/MCP.html

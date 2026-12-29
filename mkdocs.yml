@@ -1,0 +1,59 @@
+site_name: istanbul-open-data-js
+site_description: İstanbul Büyükşehir Belediyesi (İBB) Açık Veri API'leri için TypeScript/JavaScript istemcisi, CLI ve MCP sunucusu.
+site_url: https://atacanymc.github.io/istanbul-open-data-js/docs/
+repo_url: https://github.com/AtaCanYmc/istanbul-open-data-js
+repo_name: AtaCanYmc/istanbul-open-data-js
+
+docs_dir: docs
+site_dir: site/docs
+
+theme:
+  name: material
+  language: tr
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Plus Jakarta Sans
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: light blue
+      accent: pink
+      toggle:
+        icon: material/brightness-7
+        name: Koyu temaya geç
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: light blue
+      accent: pink
+      toggle:
+        icon: material/brightness-4
+        name: Açık temaya geç
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Ana Sayfa: index.md
+  - Uç Nokta Referansı: ENDPOINTS.md
+  - Kod Örnekleri: EXAMPLES.md
+  - CLI Kılavuzu: CLI.md
+  - MCP Sunucusu: MCP.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
