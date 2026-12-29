@@ -45,6 +45,13 @@ function parseWktPoint(value: unknown): GeoJSONPosition | null {
     return null;
 }
 
+function toValidPosition(lon: number | null, lat: number | null): GeoJSONPosition | null {
+    if (lon !== null && lat !== null && lon >= -180 && lon <= 180 && lat >= -90 && lat <= 90) {
+        return [lon, lat];
+    }
+    return null;
+}
+
 /**
  * İBB veri formatlarındaki (İSPARK, İETT, Hava Kalitesi WKT POINT, CKAN ENLEM/BOYLAM vb.)
  * koordinatları standart WGS84 GeoJSON [longitude, latitude] dizisine dönüştürür.
@@ -54,38 +61,30 @@ export function extractCoordinates(item: any): GeoJSONPosition | null {
         return null;
     }
 
-    let lat: number | null = null;
-    let lon: number | null = null;
+    const pairCandidates: [unknown, unknown][] = [
+        [item.BOYLAM, item.ENLEM],
+        [item.NBOYLAM, item.NENLEM],
+        [item.boylam, item.enlem],
+        [item.Boylam, item.Enlem],
+        [item.longitude, item.latitude],
+        [item.lng ?? item.lon, item.lat],
+        [item.LONGITUDE, item.LATITUDE],
+        [item.XKOORDINATI, item.YKOORDINATI],
+        [item.XCoord, item.YCoord],
+    ];
 
-    if ("BOYLAM" in item && "ENLEM" in item) {
-        lon = normalizeCoordinate(item.BOYLAM);
-        lat = normalizeCoordinate(item.ENLEM);
-    } else if ("boylam" in item && "enlem" in item) {
-        lon = normalizeCoordinate(item.boylam);
-        lat = normalizeCoordinate(item.enlem);
-    } else if ("Boylam" in item && "Enlem" in item) {
-        lon = normalizeCoordinate(item.Boylam);
-        lat = normalizeCoordinate(item.Enlem);
-    } else if ("latitude" in item && "longitude" in item) {
-        lat = normalizeCoordinate(item.latitude);
-        lon = normalizeCoordinate(item.longitude);
-    } else if ("lat" in item && ("lng" in item || "lon" in item)) {
-        lat = normalizeCoordinate(item.lat);
-        lon = normalizeCoordinate(item.lng ?? item.lon);
-    } else if ("LATITUDE" in item && "LONGITUDE" in item) {
-        lat = normalizeCoordinate(item.LATITUDE);
-        lon = normalizeCoordinate(item.LONGITUDE);
-    } else if ("Location" in item) {
-        return parseWktPoint(item.Location);
-    } else if ("location" in item) {
-        return parseWktPoint(item.location);
-    } else if ("XKOORDINATI" in item && "YKOORDINATI" in item) {
-        lon = normalizeCoordinate(item.XKOORDINATI);
-        lat = normalizeCoordinate(item.YKOORDINATI);
+    for (const [rawLon, rawLat] of pairCandidates) {
+        const pos = toValidPosition(normalizeCoordinate(rawLon), normalizeCoordinate(rawLat));
+        if (pos) {
+            return pos;
+        }
     }
 
-    if (lon !== null && lat !== null && lon >= -180 && lon <= 180 && lat >= -90 && lat <= 90) {
-        return [lon, lat];
+    for (const wktKey of ["Location", "location", "KOORDINAT", "koordinat"]) {
+        if (wktKey in item) {
+            const wkt = parseWktPoint(item[wktKey]);
+            if (wkt) return wkt;
+        }
     }
 
     return null;

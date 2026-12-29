@@ -111,7 +111,7 @@ export function isRetryableError(error: any, retryStatusCodes: number[]): boolea
 
     const message = String(error.message ?? "");
     for (const code of retryStatusCodes) {
-        if (message.includes(String(code))) {
+        if (new RegExp(`\\b${code}\\b`).test(message)) {
             return true;
         }
     }

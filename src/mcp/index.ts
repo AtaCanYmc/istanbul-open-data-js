@@ -43,12 +43,12 @@ function getArguments(value: unknown): ToolArguments {
     return value;
 }
 
-function requiredString(args: ToolArguments, name: string): string {
+function requiredString(args: ToolArguments, name: string, maximumLength = 1000): string {
     const value = args[name];
-    if (typeof value !== "string" || value.trim() === "" || value.length > 1000) {
+    if (typeof value !== "string" || value.trim() === "" || value.length > maximumLength) {
         throw new ToolError(
             "INVALID_ARGUMENTS",
-            `'${name}' boş olmayan ve 1000 karakteri aşmayan bir metin olmalıdır.`,
+            `'${name}' boş olmayan ve ${maximumLength} karakteri aşmayan bir metin olmalıdır.`,
         );
     }
     return value.trim();
@@ -373,7 +373,7 @@ export function createMcpServer(api: IstanbulAPI = new IstanbulAPI(), options: M
 
             switch (request.params.name) {
                 case "search_datasets": {
-                    const query = requiredString(args, "query");
+                    const query = requiredString(args, "query", 500);
                     const limit = optionalInteger(args, "limit", 10, 1, MAX_SEARCH_LIMIT);
                     const offset = optionalInteger(args, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
                     const fq = optionalString(args, "fq", 1000)?.trim() || undefined;

@@ -27,9 +27,9 @@ export async function* paginatePackages(
 ): AsyncGenerator<CKANPackage[], void, unknown> {
     const { pageSize = 50, startOffset = 0, maxPages, maxItems, requestOptions, ...searchOptions } = options;
 
-    const safePageSize = Math.max(1, Math.floor(pageSize));
+    const safePageSize = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 50;
     const endpoint = ckan(client);
-    let offset = Math.max(0, Math.floor(startOffset));
+    let offset = Number.isFinite(startOffset) ? Math.max(0, Math.floor(startOffset)) : 0;
     let pagesFetched = 0;
     let totalYielded = 0;
 
@@ -54,17 +54,18 @@ export async function* paginatePackages(
             requestOptions,
         );
 
-        const batch = result.results ?? [];
-        if (batch.length === 0) {
+        const rawBatch = result.results ?? [];
+        if (rawBatch.length === 0) {
             break;
         }
 
+        const batch = maxItems !== undefined && rawBatch.length > remaining ? rawBatch.slice(0, remaining) : rawBatch;
         yield batch;
         pagesFetched += 1;
         totalYielded += batch.length;
         offset += batch.length;
 
-        if (batch.length < rows || offset >= result.count) {
+        if (rawBatch.length < rows || offset >= result.count) {
             break;
         }
     }
@@ -80,9 +81,9 @@ export async function* paginateDatastore<T = Record<string, any>>(
 ): AsyncGenerator<T[], void, unknown> {
     const { pageSize = 100, startOffset = 0, maxPages, maxItems, requestOptions, ...searchOptions } = options;
 
-    const safePageSize = Math.max(1, Math.floor(pageSize));
+    const safePageSize = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 100;
     const endpoint = ckan(client);
-    let offset = Math.max(0, Math.floor(startOffset));
+    let offset = Number.isFinite(startOffset) ? Math.max(0, Math.floor(startOffset)) : 0;
     let pagesFetched = 0;
     let totalYielded = 0;
 
@@ -107,17 +108,18 @@ export async function* paginateDatastore<T = Record<string, any>>(
             requestOptions,
         );
 
-        const batch = result.records ?? [];
-        if (batch.length === 0) {
+        const rawBatch = result.records ?? [];
+        if (rawBatch.length === 0) {
             break;
         }
 
+        const batch = maxItems !== undefined && rawBatch.length > remaining ? rawBatch.slice(0, remaining) : rawBatch;
         yield batch;
         pagesFetched += 1;
         totalYielded += batch.length;
         offset += batch.length;
 
-        if (batch.length < limit || (typeof result.total === "number" && offset >= result.total)) {
+        if (rawBatch.length < limit || (typeof result.total === "number" && offset >= result.total)) {
             break;
         }
     }
@@ -128,6 +130,9 @@ export async function* paginateDatastore<T = Record<string, any>>(
  */
 export async function collectPages<T>(iterable: AsyncIterable<T[]>, maxItems?: number): Promise<T[]> {
     const items: T[] = [];
+    if (maxItems !== undefined && maxItems <= 0) {
+        return items;
+    }
     for await (const page of iterable) {
         for (const item of page) {
             items.push(item);

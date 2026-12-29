@@ -46,9 +46,10 @@ export class CKANQueryBuilder<T = any> {
     }
 
     page(pageNumber: number, pageSize = 50): this {
-        const p = Math.max(1, pageNumber);
-        this.recordLimit = pageSize;
-        this.recordOffset = (p - 1) * pageSize;
+        const p = Number.isFinite(pageNumber) ? Math.max(1, Math.floor(pageNumber)) : 1;
+        const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 50;
+        this.recordLimit = size;
+        this.recordOffset = (p - 1) * size;
         return this;
     }
 
@@ -74,7 +75,7 @@ export class CKANQueryBuilder<T = any> {
         }
 
         if (Object.keys(this.fieldFilters).length > 0) {
-            params.filters = this.fieldFilters;
+            params.filters = { ...this.fieldFilters };
         }
 
         if (this.sortOrder) {
@@ -82,7 +83,7 @@ export class CKANQueryBuilder<T = any> {
         }
 
         if (this.selectedFields && this.selectedFields.length > 0) {
-            params.fields = this.selectedFields;
+            params.fields = [...this.selectedFields];
         }
 
         return params;
@@ -98,13 +99,18 @@ export class CKANQueryBuilder<T = any> {
     }
 
     async fetchAll(options: { batchSize?: number; maxRecords?: number } = {}): Promise<T[]> {
-        const batchSize = options.batchSize ?? 1000;
+        const rawBatchSize = options.batchSize ?? 1000;
+        const batchSize = Number.isFinite(rawBatchSize) ? Math.max(1, Math.floor(rawBatchSize)) : 1000;
         const maxRecords = options.maxRecords ?? Infinity;
+        if (maxRecords <= 0) {
+            return [];
+        }
         const allRecords: T[] = [];
         let currentOffset = this.recordOffset;
 
         while (allRecords.length < maxRecords) {
-            const currentLimit = Math.min(batchSize, maxRecords - allRecords.length);
+            const remaining = maxRecords - allRecords.length;
+            const currentLimit = Math.min(batchSize, remaining);
             const clone = new CKANQueryBuilder<T>(this.client, this.resourceId);
             clone.fieldFilters = { ...this.fieldFilters };
             clone.searchFilter = this.searchFilter;
@@ -118,8 +124,9 @@ export class CKANQueryBuilder<T = any> {
                 break;
             }
 
-            allRecords.push(...res.records);
-            currentOffset += res.records.length;
+            const slice = res.records.length > remaining ? res.records.slice(0, remaining) : res.records;
+            allRecords.push(...slice);
+            currentOffset += slice.length;
 
             if (res.records.length < currentLimit || currentOffset >= res.total) {
                 break;
