@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-- `istanbul-open-data-js` v0.3.0<!-- x-release-please-version -->: single-package TypeScript ESM library + CLI + MCP server wrapping Istanbul Metropolitan Municipality (IBB) open-data APIs (`api.ibb.gov.tr` and `data.ibb.gov.tr`).
+- `istanbul-open-data-js` v0.4.0<!-- x-release-please-version -->: single-package TypeScript ESM library + CLI + MCP server wrapping Istanbul Metropolitan Municipality (IBB) open-data APIs (`api.ibb.gov.tr` and `data.ibb.gov.tr`).
 - `package.json` uses `"type": "module"` and requires Node >= 22.12.0. Published package ships only `dist/`. `dist/` is gitignored; run `npm run build` after TypeScript changes before exercising `dist/`, CLI, or MCP.
 - Three entrypoints:
   - Library `IstanbulAPI` from `src/index.ts` (`dist/index.js`).

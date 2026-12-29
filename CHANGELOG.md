@@ -2,6 +2,18 @@
 
 Bu proje [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini ve [Semantic Versioning](https://semver.org/) sürümlemesini izler.
 
+## [0.4.0](https://github.com/AtaCanYmc/istanbul-open-data-js/compare/v0.3.0...v0.4.0) (2026-12-29)
+
+
+### Features
+
+* **docs:** integrate Material for MkDocs into site/docs and Pages workflow ([#5](https://github.com/AtaCanYmc/istanbul-open-data-js/issues/5)) ([e5a5f35](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/e5a5f35013874715881beec72530d46ea1de7ad3))
+
+
+### Bug Fixes
+
+* run npm-installed commands and rebuild docs, README, and site ([#7](https://github.com/AtaCanYmc/istanbul-open-data-js/issues/7)) ([bc48552](https://github.com/AtaCanYmc/istanbul-open-data-js/commit/bc4855290d0b71af2f25e7f3965d42e12fc8083c))
+
 ## [0.3.0](https://github.com/AtaCanYmc/istanbul-open-data-js/compare/v0.2.0...v0.3.0) (2026-12-29)
 
 
