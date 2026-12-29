@@ -1,0 +1,15 @@
+# istanbul-open-data-js (v0.1.0)
+
+> TypeScript/JavaScript client, CLI, and MCP server for Istanbul Metropolitan Municipality (IBB) Open Data APIs.
+
+## Primary Sources
+- Portal (CKAN v3): https://data.ibb.gov.tr/api/3/action/
+- Live Services (REST & SOAP): https://api.ibb.gov.tr/
+
+## Documentation
+- Home: https://atacanymc.github.io/istanbul-open-data-js/
+- Endpoints: https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html
+- CLI: https://atacanymc.github.io/istanbul-open-data-js/CLI.html
+- MCP: https://atacanymc.github.io/istanbul-open-data-js/MCP.html
+- Examples: https://atacanymc.github.io/istanbul-open-data-js/EXAMPLES.html
+- Repository: https://github.com/AtaCanYmc/istanbul-open-data-js

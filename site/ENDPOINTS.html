@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored) {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+        document.documentElement.setAttribute("data-theme", stored);
+        document.documentElement.style.colorScheme = stored;
+      }
+    } catch (e) {}
+  </script>
+  <title>Uç Nokta Referansı — istanbul-open-data-js</title>
+  <meta name="description" content="Uç Nokta Referansı — istanbul-open-data-js">
+  <link rel="canonical" href="https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Uç Nokta Referansı — istanbul-open-data-js">
+  <meta property="og:description" content="Uç Nokta Referansı — istanbul-open-data-js">
+  <meta property="og:url" content="https://atacanymc.github.io/istanbul-open-data-js/ENDPOINTS.html">
+  <meta property="og:image" content="https://atacanymc.github.io/istanbul-open-data-js/assets/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="istanbul-open-data-js logo" width="32" height="32">
+        <span>istanbul-open-data-js</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+      <nav class="nav-menu" aria-label="Ana Gezinti">
+        <a href="index.html#playground" class="nav-link ">Canlı Demo</a>
+        <a href="ENDPOINTS.html" class="nav-link active">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
+        <a href="CLI.html" class="nav-link ">CLI</a>
+        <a href="MCP.html" class="nav-link ">MCP</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Temayı değiştir">Tema</button>
+        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main><div class="container"><article class="doc-article"><h1 id="endpoint-referansı">Endpoint Referansı</h1>
+<p><code>IstanbulAPI</code> sınıfı üzerinden erişilebilen tüm servis ad alanları, metotlar ve upstream İBB uçları aşağıda listelenmiştir.</p>
+<p>Tüm endpoint metotları isteğe bağlı son argüman olarak <code>RequestOptions</code> (<code>timeoutMs</code>, <code>signal</code>, <code>validate</code>, <code>cache</code>) kabul eder.</p>
+<h2 id="apickan-httpsdataibbgovtrapi3action"><code>api.ckan</code> (<code>https://data.ibb.gov.tr/api/3/action/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>searchPackages(query?, options?, requestOptions?)</code></td><td>İBB CKAN veri seti kataloğunda metin, <code>fq</code>, sıralama ve sayfalama ile arama yapar.</td></tr><tr><td><code>getPackage(idOrName, requestOptions?)</code></td><td>Belirli bir veri setinin meta verilerini ve kaynak listesini döndürür.</td></tr><tr><td><code>listPackages(options?, requestOptions?)</code></td><td>Portaldaki tüm veri seti slug isimlerini listeler.</td></tr><tr><td><code>query(resourceId)</code></td><td>Akıcı (fluent) <code>CKANQueryBuilder</code> örneği döndürür.</td></tr><tr><td><code>searchDatastore(resourceId, options?, requestOptions?)</code></td><td>Aktif bir Datastore kaynağını sorgular (<code>q</code>, <code>filters</code>, <code>fields</code>, <code>sort</code>, <code>limit</code>, <code>offset</code>).</td></tr><tr><td><code>dumpDatastore(resourceId, requestOptions?)</code></td><td>Bir Datastore kaynağının tüm kayıtlarını JSON olarak indirir.</td></tr><tr><td><code>listOrganizations(requestOptions?)</code></td><td>Yayıncı daire başkanlıkları ve iştiraklerin listesini döndürür.</td></tr><tr><td><code>listGroups(requestOptions?)</code></td><td>Portal veri gruplarını listeler.</td></tr><tr><td><code>listTags(options?, requestOptions?)</code></td><td>Portal etiketlerini listeler.</td></tr></tbody></table></div>
+<h2 id="apiispark-httpsapiibbgovtrispark"><code>api.ispark</code> (<code>https://api.ibb.gov.tr/ispark/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>Upstream Uç</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>getParklar(requestOptions?)</code></td><td><code>GET ispark/Park</code></td><td>Tüm İSPARK otoparklarını ve anlık boş kapasitelerini döndürür.</td></tr><tr><td><code>getParkDetay(id, requestOptions?)</code></td><td><code>GET ispark/ParkDetay?id={id}</code></td><td>Belirli bir otoparkın adres, tarife ve çalışma saati detaylarını döndürür.</td></tr></tbody></table></div>
+<h2 id="apimetro-httpsapiibbgovtrmetroistanbul"><code>api.metro</code> (<code>https://api.ibb.gov.tr/MetroIstanbul/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>Upstream Uç</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>getHatlar(requestOptions?)</code></td><td><code>GET MetroIstanbul/api/MetroMobile/V2/GetLines</code></td><td>Metro İstanbul hat listesini ve hat bilgilerini döndürür.</td></tr><tr><td><code>getIstasyonlar(requestOptions?)</code></td><td><code>GET MetroIstanbul/api/MetroMobile/V2/GetStations</code></td><td>Metro İstanbul istasyon listesini döndürür.</td></tr></tbody></table></div>
+<h2 id="apiiett-httpsapiibbgovtriett-soap-11"><code>api.iett</code> (<code>https://api.ibb.gov.tr/iett/</code> — SOAP 1.1)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>ASMX Servisi / SOAP Metodu</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>getDuraklar(durakKodu?, requestOptions?)</code></td><td><code>UlasimAnaVeri/HatDurakGuzergah.asmx</code> / <code>GetDurak_json</code></td><td>Durak listesini veya tek bir durak kodunun bilgisini döndürür.</td></tr><tr><td><code>getHatlar(hatKodu?, requestOptions?)</code></td><td><code>UlasimAnaVeri/HatDurakGuzergah.asmx</code> / <code>GetHat_json</code></td><td>Hat listesini veya tek bir hattın bilgisini döndürür.</td></tr><tr><td><code>getFiloAracKonumlari(requestOptions?)</code></td><td><code>FiloDurum/SeferGerceklesme.asmx</code> / <code>GetFiloAracKonum_json</code></td><td>Tüm İETT filosundaki otobüslerin anlık konumlarını döndürür.</td></tr><tr><td><code>getHatOtobusKonumlari(hatKodu, requestOptions?)</code></td><td><code>FiloDurum/SeferGerceklesme.asmx</code> / <code>GetHatOtoKonum_json</code></td><td>Belirli bir hattaki otobüslerin anlık konumlarını döndürür.</td></tr><tr><td><code>getPlanlananSeferSaatleri(hatKodu, requestOptions?)</code></td><td><code>UlasimAnaVeri/PlanlananSeferSaati.asmx</code> / <code>GetPlanlananSeferSaati_json</code></td><td>Belirli bir hattın planlanan sefer saatlerini döndürür.</td></tr><tr><td><code>getDuyurular(requestOptions?)</code></td><td><code>UlasimDinamikVeri/Duyurular.asmx</code> / <code>GetDuyurular_json</code></td><td>Güncel İETT hat ve sefer duyurularını döndürür.</td></tr></tbody></table></div>
+<h2 id="apihavakalitesi-httpsapiibbgovtrhavakalitesi"><code>api.havaKalitesi</code> (<code>https://api.ibb.gov.tr/havakalitesi/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>Upstream Uç</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>getIstasyonlar(requestOptions?)</code></td><td><code>GET havakalitesi/OpenDataPortalHandler/GetAQIStations</code></td><td>İstanbul genelindeki hava kalitesi ölçüm istasyonlarını listeler.</td></tr><tr><td><code>getIstasyonVerisi(stationId, startDate, endDate, requestOptions?)</code></td><td><code>GET havakalitesi/OpenDataPortalHandler/GetAQIByStationId</code></td><td>Belirli bir istasyonun tarih aralığındaki AQI ve kirletici ölçümlerini döndürür.</td></tr></tbody></table></div>
+<h2 id="apitrafik-httpsapiibbgovtrtkmservices"><code>api.trafik</code> (<code>https://api.ibb.gov.tr/tkmservices/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Metot</th><th>Upstream Uç</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>getTrafikIndeksi(requestOptions?)</code></td><td><code>GET tkmservices/api/TrafficData/v1/TrafficIndex_Sc1_Cont</code></td><td>Anlık İstanbul (<code>TI</code>), Anadolu (<code>TI_An</code>) ve Avrupa (<code>TI_Av</code>) trafik yoğunluk indeksini döndürür.</td></tr></tbody></table></div>
+<h2 id="yardımcı-dışa-aktarımlar">Yardımcı Dışa Aktarımlar</h2>
+<ul><li><strong>Önbellek ve Yeniden Deneme:</strong> <code>MemoryCache</code>, <code>executeWithRetry</code>, <code>parseRetryAfter</code>, <code>DEFAULT_RETRY_CONFIG</code></li><li><strong>Hata Sınıfları:</strong> <code>IstanbulError</code>, <code>ApiError</code>, <code>TimeoutError</code>, <code>NetworkError</code>, <code>AbortError</code>, <code>ValidationError</code>, <code>isAbortError</code></li><li><strong>Gözlemlenebilirlik ve Test:</strong> <code>checkApiHealth</code>, <code>checkEndpointHealth</code>, <code>detectSchemaDrift</code>, <code>DEFAULT_HEALTH_PROBES</code>, <code>createMockClient</code></li><li><strong>Sayfalama ve Akış:</strong> <code>paginatePackages</code>, <code>paginateDatastore</code>, <code>collectPages</code>, <code>streamCSVRows</code>, <code>streamDatastoreNDJSON</code></li><li><strong>Doğrulama ve Veri Dönüşümü:</strong> <code>createObjectValidator</code>, <code>createArrayValidator</code>, <code>toGeoJSON</code>, <code>toGeoJSONFeature</code>, <code>extractCoordinates</code>, <code>parseCsvRecords</code></li></ul></article></div></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>istanbul-open-data-js</strong> · Apache-2.0 Lisansı
+        <p class="footer-note">İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</p>
+      </div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

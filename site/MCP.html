@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored) {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+        document.documentElement.setAttribute("data-theme", stored);
+        document.documentElement.style.colorScheme = stored;
+      }
+    } catch (e) {}
+  </script>
+  <title>MCP Sunucusu Rehberi — istanbul-open-data-js</title>
+  <meta name="description" content="MCP Sunucusu Rehberi — istanbul-open-data-js">
+  <link rel="canonical" href="https://atacanymc.github.io/istanbul-open-data-js/MCP.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCP Sunucusu Rehberi — istanbul-open-data-js">
+  <meta property="og:description" content="MCP Sunucusu Rehberi — istanbul-open-data-js">
+  <meta property="og:url" content="https://atacanymc.github.io/istanbul-open-data-js/MCP.html">
+  <meta property="og:image" content="https://atacanymc.github.io/istanbul-open-data-js/assets/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="istanbul-open-data-js logo" width="32" height="32">
+        <span>istanbul-open-data-js</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+      <nav class="nav-menu" aria-label="Ana Gezinti">
+        <a href="index.html#playground" class="nav-link ">Canlı Demo</a>
+        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
+        <a href="CLI.html" class="nav-link ">CLI</a>
+        <a href="MCP.html" class="nav-link active">MCP</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Temayı değiştir">Tema</button>
+        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main><div class="container"><article class="doc-article"><h1 id="mcp-sunucusu-rehberi-istanbul-mcp">MCP Sunucusu Rehberi (<code>istanbul-mcp</code>)</h1>
+<p><code>istanbul-mcp</code>, Model Context Protocol (MCP) uyumlu yapay zeka istemcilerinin (Claude Desktop, Cursor, Windsurf, Antigravity vb.) İBB Açık Veri servislerini standart stdio üzerinden çağırmasını sağlar.</p>
+<h2 id="başlatma">Başlatma</h2>
+<pre><code class="language-bash">npm run build
+node dist/mcp/index.js</code></pre>
+<h2 id="istemci-yapılandırması-örneği">İstemci Yapılandırması Örneği</h2>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;istanbul-open-data&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/path/to/istanbul-open-data-js/dist/mcp/index.js&quot;]
+    }
+  }
+}</code></pre>
+<h2 id="sunulan-araçlar">Sunulan Araçlar</h2>
+<div class="table-wrap"><table><thead><tr><th>Araç</th><th>Açıklama</th><th>Zorunlu Parametreler</th></tr></thead><tbody><tr><td><code>search_datasets</code></td><td>İBB CKAN veri seti kataloğunda arama yapar (<code>limit</code>, <code>offset</code>, <code>fq</code>, <code>sort</code> destekli).</td><td><code>query</code></td></tr><tr><td><code>inspect_dataset</code></td><td>Veri setini, kaynaklarını ve aktif Datastore kaynaklarının alan şemalarını döndürür.</td><td><code>dataset</code></td></tr><tr><td><code>query_datastore</code></td><td>Datastore kaynağını <code>query</code>, <code>filters</code>, <code>fields</code>, <code>sort</code>, <code>limit</code>, <code>offset</code> ile sorgular.</td><td><code>resource_id</code></td></tr><tr><td><code>summarize_datastore</code></td><td>Toplam kayıt sayısını, alan listesini ve isteğe bağlı <code>group_by</code> frekans dağılımını özetler.</td><td><code>resource_id</code></td></tr><tr><td><code>list_endpoints</code></td><td><code>IstanbulAPI</code> üzerinde çağrılabilir tüm <code>namespace.method</code> listesini döndürür.</td><td>-</td></tr><tr><td><code>call_endpoint</code></td><td>Belirli bir servis metodunu pozisyonel <code>args</code> dizisiyle çağırır.</td><td><code>namespace</code>, <code>endpoint_name</code></td></tr></tbody></table></div>
+<h2 id="güvenlik-ve-yanıt-sınırları">Güvenlik ve Yanıt Sınırları</h2>
+<ul><li><code>call_endpoint</code> yalnızca <code>IstanbulAPI</code> üzerindeki izinli kendi özelliklerine erişir; <code>__proto__</code>, <code>constructor</code>, <code>prototype</code>, <code>client</code>, <code>cache</code>, <code>clearCache</code> engellenir.</li><li><code>query_datastore</code> en fazla 50 filtre, 50 alan ve 100 kayıt limitiyle sınırlandırılmıştır.</li><li>Araç yanıt boyutu 64 KB (<code>65536</code> bayt) ile sınırlandırılmıştır; sınırı aşan sorgular <code>RESPONSE_TOO_LARGE</code> hata kodu döndürür.</li></ul></article></div></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>istanbul-open-data-js</strong> · Apache-2.0 Lisansı
+        <p class="footer-note">İstanbul Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</p>
+      </div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/AtaCanYmc/istanbul-open-data-js" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
