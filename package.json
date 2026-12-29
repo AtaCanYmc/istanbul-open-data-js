@@ -40,8 +40,8 @@
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "istanbul-mcp": "./dist/mcp/index.js",
-    "istanbul-cli": "./dist/cli/index.js"
+    "istanbul-mcp": "dist/mcp/index.js",
+    "istanbul-cli": "dist/cli/index.js"
   },
   "repository": {
     "type": "git",
